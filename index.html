@@ -888,9 +888,11 @@ body{
   background:rgba(255,255,255,.06) !important;
 }
 .nav-tab.active{
-  background:linear-gradient(135deg, #D97706, #F59E0B) !important;
+  background:linear-gradient(135deg, #9A3412 0%, #C2410C 100%) !important;
   color:#FFFFFF !important;
-  box-shadow:0 2px 10px rgba(245,158,11,.35) !important;
+  text-shadow:0 1px 2px rgba(0,0,0,0.55) !important;
+  border:1px solid rgba(251,191,36,0.45) !important;
+  box-shadow:0 2px 10px rgba(194,65,12,.45) !important;
 }
 .nav-tab-ico{
   font-size:13px;
@@ -1087,6 +1089,148 @@ input:focus, select:focus{
 }
 .viewport-nav-arrow.prev{left:10px;}
 .viewport-nav-arrow.next{right:10px;}
+
+
+/* ── Multi-Material / Color Group Manager ── */
+.mat-card-list{
+  display:flex;flex-direction:column;gap:5px;margin-bottom:8px;
+}
+.mat-row{
+  display:flex;align-items:center;gap:8px;
+  padding:7px 9px;border-radius:8px;
+  background:var(--bg3);border:1.5px solid var(--border);
+  cursor:pointer;transition:all .15s ease;
+}
+.mat-row:hover{
+  border-color:var(--blue);background:var(--blue-bg);
+}
+.mat-row.active{
+  border-color:var(--blue);
+  background:linear-gradient(90deg, var(--blue-bg) 0%, var(--bg2) 100%);
+  box-shadow:0 2px 6px rgba(217,119,6,.16);
+}
+.mat-swatch{
+  width:11px;height:11px;border-radius:3px;flex-shrink:0;
+  box-shadow:0 0 0 1.5px rgba(0,0,0,.15);
+}
+.mat-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:2px 6px;border-radius:5px;
+  font-size:9.5px;font-weight:700;
+  background:var(--bg2);border:1px solid var(--border);
+  color:var(--text2);white-space:nowrap;
+}
+.mat-filter-strip{
+  display:flex;gap:4px;overflow-x:auto;padding-bottom:4px;margin-bottom:6px;
+}
+.mat-filter-strip::-webkit-scrollbar{display:none}
+.mat-filter-pill{
+  padding:3px 8px;border-radius:6px;font-size:10px;font-weight:700;
+  border:1px solid var(--border);background:var(--bg3);color:var(--text2);
+  cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;
+  transition:all .12s;
+}
+.mat-filter-pill.active{
+  background:var(--text);color:var(--bg2);border-color:var(--text);
+}
+
+
+/* ── Live Cut Simulation Bar ── */
+.cut-sim-bar{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  margin-top:10px;padding:8px 12px;
+  background:var(--bg3);border:1px solid var(--border);border-radius:var(--rl);
+}
+.cut-sim-controls{display:flex;align-items:center;gap:6px;}
+.cut-sim-status{
+  font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:700;
+  color:var(--text2);flex:1;min-width:180px;text-align:right;
+}
+
+
+/* ── Visual Showcase Upgrade (Rich Depth, Animated KPIs, 3D/2D Mode, Saw Sparks) ── */
+.main{
+  background:
+    radial-gradient(circle at 88% 12%, rgba(217,119,6,.07) 0%, transparent 38%),
+    radial-gradient(circle at 12% 88%, rgba(5,150,105,.06) 0%, transparent 38%),
+    var(--bg) !important;
+}
+[data-theme=dark] .main{
+  background:
+    radial-gradient(circle at 88% 12%, rgba(245,158,11,.09) 0%, transparent 42%),
+    radial-gradient(circle at 12% 88%, rgba(16,185,129,.07) 0%, transparent 42%),
+    var(--bg) !important;
+}
+.top-bar{
+  background:linear-gradient(135deg, var(--bg2) 0%, var(--bg3) 100%) !important;
+  border:1px solid var(--border) !important;
+  box-shadow:0 4px 16px rgba(15,23,42,.06) !important;
+}
+.stat{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(160deg, var(--bg2) 0%, var(--bg3) 100%) !important;
+  border:1px solid var(--border) !important;
+  border-top:3px solid var(--border2) !important;
+  box-shadow:0 3px 12px rgba(15,23,42,.05) !important;
+  transition:transform .2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow .2s ease !important;
+}
+.stat:hover{
+  transform:translateY(-3px) !important;
+  box-shadow:0 10px 24px rgba(15,23,42,.10) !important;
+}
+.stat::after{
+  content:'';
+  position:absolute;top:-24px;right:-24px;
+  width:68px;height:68px;border-radius:50%;
+  background:radial-gradient(circle, rgba(217,119,6,.10) 0%, transparent 70%);
+  pointer-events:none;
+}
+.stat.hi{
+  border-top-color:#D97706 !important;
+  background:linear-gradient(145deg, var(--blue-bg) 0%, var(--bg2) 65%) !important;
+  box-shadow:0 6px 20px rgba(217,119,6,.14) !important;
+}
+.board-card{
+  background:linear-gradient(180deg, var(--bg2) 0%, var(--bg3) 100%) !important;
+  border:1px solid var(--border) !important;
+  box-shadow:0 8px 28px rgba(15,23,42,.07) !important;
+}
+.canvas-wrap{
+  background-color:#0D111A !important;
+  background-image:
+    radial-gradient(circle at 50% 45%, rgba(245,158,11,.08) 0%, transparent 65%),
+    linear-gradient(rgba(56,189,248,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56,189,248,.055) 1px, transparent 1px),
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px) !important;
+  background-size: 100% 100%, 80px 80px, 80px 80px, 16px 16px, 16px 16px !important;
+  border:1.5px solid #283244 !important;
+  box-shadow:inset 0 0 40px rgba(0,0,0,.65), 0 6px 20px rgba(0,0,0,.18) !important;
+}
+.view-mode-toggle{
+  display:inline-flex;align-items:center;
+  background:var(--bg3);border:1.5px solid var(--border);
+  border-radius:8px;padding:2px;gap:2px;
+}
+.view-mode-btn{
+  border:none;background:transparent;color:var(--text3);
+  font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:6px;
+  cursor:pointer;font-family:inherit;transition:all .15s;
+}
+.view-mode-btn.active{
+  background:linear-gradient(135deg,#B45309,#D97706);
+  color:#fff;box-shadow:0 2px 6px rgba(217,119,6,.3);
+}
+.cut-sim-bar{
+  background:linear-gradient(90deg, #131824 0%, #1B2232 100%) !important;
+  border:1px solid #2C364B !important;
+  color:#F8FAFC !important;
+  box-shadow:0 4px 14px rgba(0,0,0,.16);
+}
+.cut-sim-status{
+  color:#FCD34D !important;
+}
 
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1339,10 +1483,25 @@ input:focus, select:focus{
   <div id="panel-plaka" class="panel active">
     <div class="section">
       <div class="slabel">Proje Kimliği</div>
-      <input type="text" id="project-name" value="Yeni Proje" placeholder="Örn: Mutfak Dolabı Gövdesi">
+      <input type="text" id="project-name" value="Yeni Proje" placeholder="Örn: Proje-01">
     </div>
     <div class="section">
-      <div class="slabel">Standart Plaka Ölçüleri</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+        <div class="slabel" style="margin:0">Malzeme / Renk Grupları (<span id="mat-count">1</span>)</div>
+        <button class="btn btn-blue btn-sm" onclick="openAddMaterialModal()" style="padding:3px 9px;font-size:10.5px">+ Yeni Malzeme</button>
+      </div>
+      <div class="mat-card-list" id="material-list"></div>
+
+    </div>
+    <div class="section">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+        <div class="slabel" style="margin:0">Seçili Malzeme Plaka Ayarı</div>
+        <span id="active-mat-badge" style="font-size:10px;font-weight:700;color:var(--blue)">18mm Beyaz MDF</span>
+      </div>
+      <div class="field" style="margin-bottom:8px">
+        <label>Malzeme / Renk Adı</label>
+        <input type="text" id="mat-name-input" value="18mm Beyaz MDF" oninput="updateActiveMaterial('name',this.value)">
+      </div>
       <div class="presets">
         <button class="preset active" onclick="setPreset(2800,2100,this)">2800×2100</button>
         <button class="preset" onclick="setPreset(3660,1830,this)">3660×1830</button>
@@ -1351,11 +1510,12 @@ input:focus, select:focus{
         <button class="preset" onclick="setPreset(0,0,this)">Özel</button>
       </div>
       <div class="fg">
-        <div class="field"><label>Genişlik</label><div class="unit-wrap"><input type="number" id="bw" value="2800" min="1"><span class="unit-tag">mm</span></div></div>
-        <div class="field"><label>Yükseklik</label><div class="unit-wrap"><input type="number" id="bh" value="2100" min="1"><span class="unit-tag">mm</span></div></div>
+        <div class="field"><label>Genişlik</label><div class="unit-wrap"><input type="number" id="bw" value="2800" min="1" oninput="updateActiveMaterial('w',+this.value)"><span class="unit-tag">mm</span></div></div>
+        <div class="field"><label>Yükseklik</label><div class="unit-wrap"><input type="number" id="bh" value="2100" min="1" oninput="updateActiveMaterial('h',+this.value)"><span class="unit-tag">mm</span></div></div>
+        <div class="field"><label>Plaka Birim Fiyatı</label><div class="unit-wrap"><input type="number" id="mat-price-input" value="850" min="0" step="25" oninput="updateActiveMaterial('price',+this.value)"><span class="unit-tag">₺</span></div></div>
         <div class="field"><label>Testere Payı (Kerf)</label><div class="unit-wrap"><input type="number" id="kerf" value="3" min="0" max="20"><span class="unit-tag">mm</span></div></div>
         <div class="field"><label>Kenar Tıraş (Trim)</label><div class="unit-wrap"><input type="number" id="trim-margin" value="0" min="0" max="50" step="1" title="Plakanın 4 dış kenarından kırpılacak pay"><span class="unit-tag">mm</span></div></div>
-        <div class="field" style="grid-column:span 2"><label>Stok Plaka Adedi</label><div class="unit-wrap"><input type="number" id="bqty" value="1" min="1"><span class="unit-tag">adet</span></div></div>
+        <div class="field"><label>Stok Plaka Adedi</label><div class="unit-wrap"><input type="number" id="bqty" value="1" min="1"><span class="unit-tag">adet</span></div></div>
       </div>
     </div>
     <div class="section">
@@ -1377,7 +1537,7 @@ input:focus, select:focus{
             <span>Bant Genişliği</span>
             <span id="eb-auto-badge" style="font-size:9px;padding:1px 5px;border-radius:4px;background:var(--teal-bg);color:var(--teal-text);font-weight:700">OTO</span>
           </label>
-          <div class="unit-wrap"><input type="number" id="eb-width" value="22" min="1" oninput="const d=$('eb-width-display');if(d)d.textContent=this.value+' mm';renderEbSummary()"><span class="unit-tag">mm</span></div>
+          <div class="unit-wrap"><input type="number" id="eb-width" value="22" min="1" oninput="updateActiveMaterial('ebWidth',+this.value);const d=$('eb-width-display');if(d)d.textContent=this.value+' mm';renderEbSummary()"><span class="unit-tag">mm</span></div>
         </div>
       </div>
     </div>
@@ -1408,23 +1568,35 @@ input:focus, select:focus{
     <div class="section">
       <div class="slabel">Parça Ekle</div>
       <div class="fg" style="margin-bottom:6px">
-        <div class="field" style="grid-column:span 2"><label>Ad</label><input type="text" id="pname" placeholder="örn. Yan panel"></div>
+        <div class="field" style="grid-column:span 2">
+          <label>Malzeme / Renk Grubu</label>
+          <div style="display:flex;gap:5px">
+            <select id="pmat" onchange="selectActiveMaterial(this.value)" style="flex:1"></select>
+            <button class="btn btn-sm" onclick="openAddMaterialModal()" title="Yeni malzeme grubu ekle" style="padding:0 10px;font-weight:800">+</button>
+          </div>
+        </div>
+        <div class="field" style="grid-column:span 2"><label>Parça Adı</label><input type="text" id="pname" placeholder="örn. Yan panel"></div>
       </div>
       <div class="fg3" style="margin-bottom:8px">
         <div class="field"><label>En (mm)</label><input type="number" id="pw" min="1" placeholder="500"></div>
         <div class="field"><label>Boy (mm)</label><input type="number" id="ph" min="1" placeholder="700"></div>
         <div class="field"><label>Adet</label><input type="number" id="pqty" value="1" min="1"></div>
       </div>
-      <button class="btn btn-blue btn-full" onclick="addPiece()">+ Parça Ekle</button>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-blue" style="flex:1;justify-content:center;height:34px" onclick="addPiece()">+ Parça Ekle</button>
+        <button class="btn" style="height:34px;border-color:var(--teal);color:var(--teal-text);background:var(--teal-bg)" onclick="$('dxf-file-input').click()" title="Dışarıdan .DXF dosyası yükle">📥 DXF Yükle</button>
+        <input type="file" id="dxf-file-input" accept=".dxf,text/plain" style="display:none" onchange="handleDxfUpload(this)">
+      </div>
     </div>
     <div class="section" style="flex:1;overflow:hidden;display:flex;flex-direction:column;min-height:0">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
         <div class="slabel" style="margin:0">Parça Listesi (<span id="piece-count">0</span>)</div>
         <button class="btn btn-red btn-sm" id="clear-btn" onclick="clearPieces()" style="display:none">Tümünü Sil</button>
       </div>
+      <div class="mat-filter-strip" id="piece-mat-filters"></div>
       <div class="search-wrap">
         <span class="search-icon">🔍</span>
-        <input type="text" id="piece-search" placeholder="Parça ara..." oninput="filterPieces(this.value)" style="font-size:11px">
+        <input type="text" id="piece-search" placeholder="Parça veya malzeme ara..." oninput="filterPieces(this.value)" style="font-size:11px">
       </div>
       <div class="piece-list" id="piece-list" style="overflow-y:auto;flex:1"><div class="empty">Henüz parça eklenmedi</div></div>
       <div id="edit-panel"></div>
@@ -1566,7 +1738,7 @@ input:focus, select:focus{
   </div>
     <div style="font-size:19px;font-weight:800;color:var(--text);margin-bottom:6px;letter-spacing:-.3px">Kesim Planı Hazır Değil</div>
     <div style="font-size:13px;color:var(--text3);max-width:320px;line-height:1.6;margin-bottom:16px">Sol panelden parça ekleyip <strong style="color:var(--blue)">"Kesim Planını Hesapla"</strong> butonuna tıklayın veya hazır atölye örneğini yükleyin.</div>
-    <button class="btn btn-blue" onclick="loadSampleProject()" style="padding:9px 18px;font-size:12px">⚡ Örnek Proje Yükle (Mutfak Alt Modül)</button>
+    <button class="btn btn-blue" onclick="loadSampleProject()" style="padding:9px 18px;font-size:12px">⚡ Örnek Proje Yükle</button>
   </div>
 
   <div id="result-area">
@@ -1734,6 +1906,216 @@ function updatePieceColor(id, ci){
   // Re-render edit panel to update swatch selection
   selectedPieceId=id; renderEditPanel();
 }
+const MAT_COLORS = ['#2563EB','#D97706','#059669','#7C3AED','#DC2626','#0891B2','#DB2777','#4F46E5'];
+let materials = [
+  { id: 'mat_1', name: '18mm Beyaz MDF', w: 2800, h: 2100, thickness: 18, ebWidth: 22, price: 850, colorHex: '#2563EB' }
+];
+let activeMaterialId = 'mat_1';
+let pieceMatFilter = 'all';
+let visualMatFilter = 'all';
+
+function getActiveMaterial(){
+  if(!materials.length){
+    materials = [{ id: 'mat_1', name: '18mm Beyaz MDF', w: 2800, h: 2100, thickness: 18, ebWidth: 22, price: 850, colorHex: '#2563EB' }];
+  }
+  let m = materials.find(x => x.id === activeMaterialId);
+  if(!m){ m = materials[0]; activeMaterialId = m.id; }
+  return m;
+}
+
+function getMaterialById(id){
+  return materials.find(x => x.id === id) || getActiveMaterial();
+}
+
+function syncPlakaInputsFromMaterial(m){
+  if(!m) return;
+  const setv = (id, v) => { const el = $(id); if(el) el.value = v; };
+  setv('mat-name-input', m.name);
+  setv('bw', m.w);
+  setv('bh', m.h);
+  setv('mat-price-input', m.price);
+  setv('board-price', m.price);
+  setv('board-thickness', m.thickness);
+  setv('eb-width', m.ebWidth);
+  const badge = $('active-mat-badge');
+  if(badge){
+    badge.textContent = m.name;
+    badge.style.color = m.colorHex;
+  }
+  const ewd = $('eb-width-display');
+  if(ewd) ewd.textContent = m.ebWidth + ' mm';
+  document.querySelectorAll('#panel-plaka .presets .preset').forEach(b => {
+    const t = b.textContent.trim();
+    const isMatch = (t === `${m.w}×${m.h}`) || (t === 'Koryan' && m.w === 3658 && m.h === 760);
+    b.classList.toggle('active', isMatch);
+  });
+  document.querySelectorAll('#thickness-presets .preset').forEach(b => {
+    b.classList.toggle('active', parseInt(b.textContent) === m.thickness);
+  });
+  const eab = $('eb-auto-badge');
+  if(eab) eab.style.display = THICKNESS_BAND[m.thickness] === m.ebWidth ? '' : 'none';
+}
+
+function renderMaterialList(){
+  const listEl = $('material-list');
+  const cntEl = $('mat-count');
+  if(cntEl) cntEl.textContent = materials.length;
+  const active = getActiveMaterial();
+
+  if(listEl){
+    listEl.innerHTML = materials.map(m => {
+      const pCount = pieces.filter(p => (p.matId || materials[0].id) === m.id).reduce((s, p) => s + p.qty, 0);
+      const isAct = m.id === active.id;
+      const canDel = materials.length > 1;
+      return `<div class="mat-row ${isAct ? 'active' : ''}" onclick="selectActiveMaterial('${m.id}')">
+        <span class="mat-swatch" style="background:${m.colorHex}"></span>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:11.5px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${m.name}</div>
+          <div style="font-size:9.5px;color:var(--text3);font-family:'JetBrains Mono',monospace">${m.w}×${m.h} · ${m.thickness}mm · ${m.price}₺</div>
+        </div>
+        <span class="mat-badge">${pCount} parça</span>
+        ${canDel ? `<button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();removeMaterial('${m.id}')" title="Malzemeyi sil" style="padding:2px 5px;color:var(--red)">✕</button>` : ''}
+      </div>`;
+    }).join('');
+  }
+
+  // Sync Parçalar tab material dropdown
+  const pmat = $('pmat');
+  if(pmat){
+    pmat.innerHTML = materials.map(m => `<option value="${m.id}" ${m.id === active.id ? 'selected' : ''}>● ${m.name} (${m.w}×${m.h})</option>`).join('');
+  }
+
+  // Sync Parçalar tab material filter pills
+  const fStrip = $('piece-mat-filters');
+  if(fStrip){
+    if(materials.length <= 1){
+      fStrip.style.display = 'none';
+      pieceMatFilter = 'all';
+    } else {
+      fStrip.style.display = 'flex';
+      const totalAll = pieces.reduce((s,p)=>s+p.qty,0);
+      fStrip.innerHTML = `<button class="mat-filter-pill ${pieceMatFilter==='all'?'active':''}" onclick="setPieceMatFilter('all')">Tümü (${totalAll})</button>` +
+        materials.map(m => {
+          const c = pieces.filter(p => (p.matId || materials[0].id) === m.id).reduce((s,p)=>s+p.qty,0);
+          return `<button class="mat-filter-pill ${pieceMatFilter===m.id?'active':''}" onclick="setPieceMatFilter('${m.id}')">
+            <span style="width:7px;height:7px;border-radius:2px;background:${m.colorHex};display:inline-block"></span>${m.name.split('(')[0].trim()} (${c})
+          </button>`;
+        }).join('');
+    }
+  }
+}
+
+function setPieceMatFilter(id){
+  pieceMatFilter = id;
+  renderMaterialList();
+  window.renderPieceList();
+}
+
+function selectActiveMaterial(id){
+  const m = materials.find(x => x.id === id);
+  if(!m) return;
+  activeMaterialId = m.id;
+  syncPlakaInputsFromMaterial(m);
+  renderMaterialList();
+}
+
+function updateActiveMaterial(key, value){
+  const m = getActiveMaterial();
+  if(!m) return;
+  if(key === 'name'){
+    m.name = value.trim() || 'Malzeme';
+    const badge = $('active-mat-badge');
+    if(badge) badge.textContent = m.name;
+  } else if(['w','h','price','thickness','ebWidth'].includes(key)){
+    if(value > 0 || (key === 'price' && value >= 0)) m[key] = value;
+  }
+  renderMaterialList();
+  if(typeof window.renderPieceList === 'function') window.renderPieceList();
+  if(boards.length) liveReoptimize();
+}
+
+function quickAddMaterialPreset(name, w, h, thickness, price, colorHex){
+  // Avoid exact duplicate name
+  const existing = materials.find(m => m.name.toLowerCase() === name.toLowerCase());
+  if(existing){
+    selectActiveMaterial(existing.id);
+    notify('"' + existing.name + '" seçildi');
+    return;
+  }
+  const id = 'mat_' + Date.now() + '_' + Math.floor(Math.random()*100);
+  const ebWidth = THICKNESS_BAND[thickness] || 22;
+  materials.push({ id, name, w, h, thickness, ebWidth, price, colorHex });
+  selectActiveMaterial(id);
+  notify('✅ Malzeme eklendi: ' + name);
+}
+
+function removeMaterial(id){
+  if(materials.length <= 1){ notify('En az 1 malzeme grubu kalmalıdır','red'); return; }
+  const fallback = materials.find(m => m.id !== id);
+  const usedCount = pieces.filter(p => p.matId === id).length;
+  if(usedCount > 0){
+    if(!confirm(`Bu malzemeye bağlı ${usedCount} parça kalemi "${fallback.name}" grubuna aktarılacak. Devam edilsin mi?`)) return;
+    pieces.forEach(p => { if(p.matId === id) p.matId = fallback.id; });
+  }
+  materials = materials.filter(m => m.id !== id);
+  if(activeMaterialId === id) activeMaterialId = fallback.id;
+  syncPlakaInputsFromMaterial(getActiveMaterial());
+  renderMaterialList();
+  window.renderPieceList();
+  if(boards.length) liveReoptimize();
+  notify('Malzeme silindi');
+}
+
+function openAddMaterialModal(){
+  const nextColor = MAT_COLORS[materials.length % MAT_COLORS.length];
+  const modal = document.createElement('div');
+  modal.className = 'modal-bg';
+  modal.id = 'mat-modal';
+  modal.innerHTML = `<div class="modal" style="width:400px">
+    <button class="close" onclick="document.getElementById('mat-modal').remove()">×</button>
+    <h3 style="margin-bottom:14px">🎨 Yeni Malzeme / Renk Grubu</h3>
+    <div class="field" style="margin-bottom:10px">
+      <label>Malzeme / Renk Adı</label>
+      <input type="text" id="new-mat-name" placeholder="Örn: 18mm Antrasit MDF">
+    </div>
+    <div class="fg" style="margin-bottom:10px">
+      <div class="field"><label>Plaka Genişlik (mm)</label><input type="number" id="new-mat-w" value="2800" min="100"></div>
+      <div class="field"><label>Plaka Yükseklik (mm)</label><input type="number" id="new-mat-h" value="2100" min="100"></div>
+      <div class="field"><label>Kalınlık (mm)</label><input type="number" id="new-mat-t" value="18" min="1"></div>
+      <div class="field"><label>Plaka Fiyatı (₺)</label><input type="number" id="new-mat-p" value="950" min="0" step="25"></div>
+    </div>
+    <div class="field" style="margin-bottom:14px">
+      <label>Grup Rengi</label>
+      <div class="color-swatches" id="new-mat-colors">
+        ${MAT_COLORS.map((c, i) => `<div class="color-swatch ${c===nextColor?'active':''}" style="background:${c}" data-col="${c}" onclick="document.querySelectorAll('#new-mat-colors .color-swatch').forEach(x=>x.classList.remove('active'));this.classList.add('active')"></div>`).join('')}
+      </div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-blue" style="flex:1;justify-content:center" onclick="confirmAddMaterial()">+ Ekle ve Seç</button>
+      <button class="btn" onclick="document.getElementById('mat-modal').remove()">İptal</button>
+    </div>
+  </div>`;
+  const mc = $('modal-container');
+  if(mc) mc.appendChild(modal);
+  setTimeout(()=>{ const el=$('new-mat-name'); if(el) el.focus(); }, 50);
+}
+
+function confirmAddMaterial(){
+  const name = ($('new-mat-name')?.value||'').trim() || ('Malzeme ' + (materials.length + 1));
+  const w = Math.max(100, parseFloat($('new-mat-w')?.value)||2800);
+  const h = Math.max(100, parseFloat($('new-mat-h')?.value)||2100);
+  const thickness = Math.max(1, parseInt($('new-mat-t')?.value)||18);
+  const price = Math.max(0, parseFloat($('new-mat-p')?.value)||0);
+  const colEl = document.querySelector('#new-mat-colors .color-swatch.active');
+  const colorHex = colEl ? colEl.dataset.col : MAT_COLORS[materials.length % MAT_COLORS.length];
+  const ebWidth = THICKNESS_BAND[thickness] || 22;
+  const id = 'mat_' + Date.now();
+  materials.push({ id, name, w, h, thickness, ebWidth, price, colorHex });
+  selectActiveMaterial(id);
+  const m = $('mat-modal'); if(m) m.remove();
+  notify('✅ Malzeme grubu oluşturuldu: ' + name);
+}
+
 let pieces=[], boards=[], stock=[], extraCosts=[], ebSettings={}, currentView='gorsel';
 
 // ── panels ─────────────────────────────────────────────────────────────────
@@ -1787,29 +2169,35 @@ function onThicknessInput(v){
 }
 
 function applyThicknessBand(t){
-  const band=getBandForThickness(parseInt(t));
-  const widthInput=$('eb-width');
-  const badge=$('eb-auto-badge');
-  const display=$('eb-width-display');
+  const numT = parseInt(t) || 18;
+  const band = getBandForThickness(numT);
+  const widthInput = $('eb-width');
+  const badge = $('eb-auto-badge');
+  const display = $('eb-width-display');
+  const m = getActiveMaterial();
+  if(m) m.thickness = numT;
   if(band){
-    if(widthInput) widthInput.value=band;
-    if(badge) badge.style.display='';
-    if(display) display.textContent=band+' mm';
-    notify('Kenar bant → '+band+' mm (otomatik)');
+    if(widthInput) widthInput.value = band;
+    if(m) m.ebWidth = band;
+    if(badge) badge.style.display = '';
+    if(display) display.textContent = band + ' mm';
+    notify('Kenar bant → ' + band + ' mm (otomatik)');
   } else {
-    if(badge) badge.style.display='none';
-    if(display && widthInput) display.textContent=(widthInput.value||'?')+' mm';
+    if(badge) badge.style.display = 'none';
+    if(display && widthInput) display.textContent = (widthInput.value || '?') + ' mm';
   }
+  renderMaterialList();
   renderEbSummary();
 }
 
 function setPreset(w,h,btn){
-  // Update section label for Koryan
-  const lbl = document.querySelector('#panel-plaka .slabel');
-  if(lbl) lbl.textContent = (w===3658&&h===760) ? 'Koryan Plaka' : 'Standart Plaka';
   document.querySelectorAll('#panel-plaka .presets .preset').forEach(b=>b.classList.remove('active'));
   if(btn) btn.classList.add('active');
-  if(w>0){ const bw=$('bw'),bh=$('bh'); if(bw)bw.value=w; if(bh)bh.value=h; }
+  if(w>0){
+    const bw=$('bw'),bh=$('bh'); if(bw)bw.value=w; if(bh)bh.value=h;
+    const m = getActiveMaterial();
+    if(m){ m.w = w; m.h = h; renderMaterialList(); if(boards.length) liveReoptimize(); }
+  }
 }
 
 // ── pieces ─────────────────────────────────────────────────────────────────
@@ -1876,6 +2264,12 @@ function renderEditPanel(){
       <div class="field"><label>En (mm)</label><input type="number" id="ep-w" value="${p.w}" min="1" oninput="updatePiece(${p.id},'w',+this.value)"></div>
       <div class="field"><label>Boy (mm)</label><input type="number" id="ep-h" value="${p.h}" min="1" oninput="updatePiece(${p.id},'h',+this.value)"></div>
     </div>
+    <div class="field" style="margin-bottom:8px">
+      <label>Malzeme / Renk Grubu</label>
+      <select onchange="updatePiece(${p.id},'matId',this.value);renderMaterialList()">
+        ${materials.map(m => `<option value="${m.id}" ${(p.matId||materials[0].id)===m.id?'selected':''}>${m.name} (${m.w}×${m.h})</option>`).join('')}
+      </select>
+    </div>
     <div class="fg" style="margin-bottom:8px">
       <div class="field"><label>Adet</label><input type="number" id="ep-qty" value="${p.qty}" min="1" oninput="updatePiece(${p.id},'qty',+this.value)"></div>
       <div class="field"><label>Yön kilidi</label>
@@ -1928,7 +2322,8 @@ function buildGuillotineSteps(BW, BH, KERF){
   const steps = [];
   let seq = 1;
   boards.forEach((b, bi)=>{
-    // Group rows by Y coordinate (within small tolerance)
+    const bBW = b.bw || BW;
+    const bBH = b.bh || BH;
     const sorted = [...b.placed].sort((a,c)=> (a.y - c.y) || (a.x - c.x));
     const rows = [];
     sorted.forEach(p=>{
@@ -1941,20 +2336,22 @@ function buildGuillotineSteps(BW, BH, KERF){
       row.h = Math.max(row.h, p.h);
     });
     rows.forEach((row, ri)=>{
-      const yCut = Math.min(BH, Math.round(row.y + row.h + (KERF/2)));
+      const yCut = Math.min(bBH, Math.round(row.y + row.h + (KERF/2)));
       steps.push({
         seq: seq++,
         board: bi+1,
+        mat: b.matName || '',
         axis: 'Yatay (X ekseni boyu)',
         coord: `Y ≈ ${yCut} mm`,
         desc: `Satır #${ri+1} şeridi kes (${row.pieces.length} parça)`
       });
       const rSorted = [...row.pieces].sort((a,c)=> a.x - c.x);
       rSorted.forEach((p, pi)=>{
-        const xCut = Math.min(BW, Math.round(p.x + p.w + (KERF/2)));
+        const xCut = Math.min(bBW, Math.round(p.x + p.w + (KERF/2)));
         steps.push({
           seq: seq++,
           board: bi+1,
+          mat: b.matName || '',
           axis: 'Dikey (Y ekseni boyu)',
           coord: `X ≈ ${xCut} mm`,
           desc: `${p.name} (${p.w}×${p.h} mm)${p.rot?' ↺':''}`
@@ -1967,6 +2364,9 @@ function buildGuillotineSteps(BW, BH, KERF){
 
 // ── Maximal Rectangles packing engine ─────────────────────────────────────
 function getVariants(item){
+  if(Array.isArray(item.contourPts) && item.contourPts.length >= 2 && !item.forceRot){
+    return [{w:item.w,h:item.h,rot:false},{w:item.h,h:item.w,rot:true}];
+  }
   if(item.forceRot===1) return [{w:Math.max(item.w,item.h),h:Math.min(item.w,item.h),rot:item.w<item.h}];
   if(item.forceRot===2) return [{w:Math.min(item.w,item.h),h:Math.max(item.w,item.h),rot:item.w>item.h}];
   if(item.w===item.h) return [{w:item.w,h:item.h,rot:false}];
@@ -2044,21 +2444,6 @@ function runPacking(BW,BH,KERF,items){
   return result.filter(b=>b.placed.length>0);
 }
 
-// silent re-optimize without resetting UI state
-function preparePackItemsAndBoard(BW, BH){
-  const trim = Math.max(0, Math.min(Math.floor(BW/3), Math.floor(BH/3), val('trim-margin', 0)));
-  const effW = Math.max(10, BW - trim * 2);
-  const effH = Math.max(10, BH - trim * 2);
-  let items=[];
-  pieces.forEach(p=>{
-    for(let q=0;q<p.qty;q++){
-      items.push({...p});
-    }
-  });
-  items.sort((a,b)=>(b.w*b.h)-(a.w*a.h));
-  return {trim, effW, effH, items};
-}
-
 function applyTrimOffsetToBoards(bList, trim){
   if(!trim) return bList;
   bList.forEach(b=>{
@@ -2070,12 +2455,51 @@ function applyTrimOffsetToBoards(bList, trim){
   return bList;
 }
 
+// Pack each Material / Color group independently onto its own dedicated sheet type
+function packAllMaterials(KERF){
+  const trimInput = val('trim-margin', 0);
+  const defaultMat = getActiveMaterial();
+  const allBoards = [];
+
+  materials.forEach(mat => {
+    const matPieces = pieces.filter(p => (p.matId || defaultMat.id) === mat.id);
+    if(!matPieces.length) return;
+    const BW = mat.w || 2800;
+    const BH = mat.h || 2100;
+    const trim = Math.max(0, Math.min(Math.floor(BW/3), Math.floor(BH/3), trimInput));
+    const effW = Math.max(10, BW - trim * 2);
+    const effH = Math.max(10, BH - trim * 2);
+    let items = [];
+    matPieces.forEach(p => {
+      for(let q = 0; q < p.qty; q++){
+        items.push({ ...p, matId: mat.id, matName: mat.name, matColor: mat.colorHex });
+      }
+    });
+    items.sort((a,b) => (b.w*b.h) - (a.w*a.h));
+    const packed = applyTrimOffsetToBoards(runPacking(effW, effH, KERF, items), trim);
+    packed.forEach((b, localIdx) => {
+      b.matId = mat.id;
+      b.matName = mat.name;
+      b.matColor = mat.colorHex;
+      b.matThickness = mat.thickness;
+      b.bw = BW;
+      b.bh = BH;
+      b.matPrice = mat.price;
+      b.matBoardIndex = localIdx + 1;
+      allBoards.push(b);
+    });
+  });
+
+  return allBoards;
+}
+
 function liveReoptimize(){
-  const BW=val('bw',2800), BH=val('bh',2100), KERF=val('kerf',3);
-  const prep = preparePackItemsAndBoard(BW, BH);
-  boards = applyTrimOffsetToBoards(runPacking(prep.effW, prep.effH, KERF, prep.items), prep.trim);
+  const KERF=val('kerf',3);
+  boards = packAllMaterials(KERF);
+  const BW=val('bw',2800), BH=val('bh',2100);
   renderStats(BW,BH,KERF);
   renderVisual(BW,BH,KERF);
+  setBoardPage(-1);
   renderList();
   renderTime(BW,BH,KERF);
   renderCNC(BW,BH,KERF);
@@ -2084,16 +2508,18 @@ function liveReoptimize(){
 
 // ── optimize ───────────────────────────────────────────────────────────────
 function optimize(){
-  currentBoardPage = 0;
-  const BW=val('bw',2800), BH=val('bh',2100), KERF=val('kerf',3);
-  const prep = preparePackItemsAndBoard(BW, BH);
-  boards = applyTrimOffsetToBoards(runPacking(prep.effW, prep.effH, KERF, prep.items), prep.trim);
+  currentBoardPage = -1;
+  visualMatFilter = 'all';
+  const KERF=val('kerf',3);
+  boards = packAllMaterials(KERF);
+  const BW=val('bw',2800), BH=val('bh',2100);
 
   hide('no-result');
   show('result-area');
   flex('top-actions');
   renderStats(BW,BH,KERF);
   renderVisual(BW,BH,KERF);
+  setBoardPage(-1);
   renderList();
   renderTime(BW,BH,KERF);
   renderCNC(BW,BH,KERF);
@@ -2107,16 +2533,20 @@ function getStats(BW,BH,KERF){
   const BW_=BW||val('bw',2800), BH_=BH||val('bh',2100);
   const totalPieces = pieces.reduce((s,p)=>s+p.qty,0);
   const placed      = boards.reduce((s,b)=>s+b.placed.length,0);
-  const totalArea   = boards.length*BW_*BH_;
+  const totalArea   = boards.reduce((s,b)=>s+((b.bw||BW_)*(b.bh||BH_)),0);
   const usedArea    = boards.reduce((s,b)=>s+b.placed.reduce((ss,p)=>ss+p.w*p.h,0),0);
   const eff         = totalArea ? Math.round(usedArea/totalArea*100) : 0;
   const wasteM2     = (totalArea-usedArea)/1e6;  // mm² → m²
   const waste       = wasteM2.toFixed(2);
   const speed       = val('cut-speed',6000);
   const setup       = val('setup-time',0.5);
-  const avgLen      = (BW_+BH_)/2;
-  let totalCuts=0; boards.forEach(b=>totalCuts+=b.placed.length*2);
-  const cutMin      = totalCuts*(avgLen/speed+setup);
+  let totalCuts=0, cutMin=0;
+  boards.forEach(b=>{
+    const cuts = b.placed.length*2;
+    const avgLen = ((b.bw||BW_)+(b.bh||BH_))/2;
+    totalCuts += cuts;
+    cutMin += cuts*(avgLen/speed+setup);
+  });
   const cutH=Math.floor(cutMin/60), cutM=Math.round(cutMin%60);
   const cutFmt      = cutH>0 ? `${cutH} sa ${cutM} dk` : `${cutM} dk`;
   return {totalPieces,placed,eff,waste,boardsUsed:boards.length,cutMin,cutFmt,totalCuts};
@@ -2124,131 +2554,328 @@ function getStats(BW,BH,KERF){
 
 function renderStats(BW,BH,KERF){
   const s=getStats(BW,BH,KERF);
+  const r = 16, c = 2 * Math.PI * r;
+  const dash = Math.max(0, Math.min(c, (s.eff / 100) * c));
+  const ringColor = s.eff >= 80 ? '#10B981' : (s.eff >= 65 ? '#F59E0B' : '#EF4444');
   setHTML('stats-row',`
-    <div class="stat"><div class="stat-l">Kullanılan plaka</div><div class="stat-v">${s.boardsUsed}<span class="stat-u"> adet</span></div></div>
-    <div class="stat hi"><div class="stat-l">Verimlilik</div><div class="stat-v">${s.eff}<span class="stat-u"> %</span></div></div>
-    <div class="stat"><div class="stat-l">Yerleştirilen</div><div class="stat-v">${s.placed}<span class="stat-u"> / ${s.totalPieces}</span></div></div>
-    <div class="stat"><div class="stat-l">Fire alan</div><div class="stat-v" style="font-size:16px">${s.waste}<span class="stat-u"> m²</span></div></div>
-    <div class="stat"><div class="stat-l">Tahmini süre</div><div class="stat-v" style="font-size:15px">${s.cutFmt}</div></div>
+    <div class="stat">
+      <div class="stat-l">📐 Kullanılan Plaka</div>
+      <div class="stat-v">${s.boardsUsed}<span class="stat-u"> adet</span></div>
+    </div>
+    <div class="stat hi" style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+      <div>
+        <div class="stat-l">⚡ Verimlilik</div>
+        <div class="stat-v" style="color:${ringColor}">%${s.eff}</div>
+      </div>
+      <svg width="42" height="42" viewBox="0 0 42 42" style="flex-shrink:0;transform:rotate(-90deg)">
+        <circle cx="21" cy="21" r="${r}" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="4.5"/>
+        <circle cx="21" cy="21" r="${r}" fill="none" stroke="${ringColor}" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="${dash.toFixed(1)} ${c.toFixed(1)}"/>
+      </svg>
+    </div>
+    <div class="stat">
+      <div class="stat-l">📦 Yerleştirilen</div>
+      <div class="stat-v">${s.placed}<span class="stat-u"> / ${s.totalPieces}</span></div>
+    </div>
+    <div class="stat">
+      <div class="stat-l">♻️ Fire Alan</div>
+      <div class="stat-v" style="font-size:18px">${s.waste}<span class="stat-u"> m²</span></div>
+    </div>
+    <div class="stat">
+      <div class="stat-l">⏱ Tahmini Süre</div>
+      <div class="stat-v" style="font-size:17px">${s.cutFmt}</div>
+    </div>
   `);
 }
 
 // ── visual ─────────────────────────────────────────────────────────────────
+function safeRoundRect(ctx, x, y, w, h, r){
+  const rad = Math.max(0, Math.min(r || 0, Math.abs(w) / 2, Math.abs(h) / 2));
+  ctx.moveTo(x + rad, y);
+  ctx.lineTo(x + w - rad, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+  ctx.lineTo(x + w, y + h - rad);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+  ctx.lineTo(x + rad, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+  ctx.lineTo(x, y + rad);
+  ctx.quadraticCurveTo(x, y, x + rad, y);
+  ctx.closePath();
+}
+
 function drawPieceLabels(ctx,p,x,y,w,h,scale,idx){
-  if(w<26||h<16) return;
+  if(w<28||h<18) return;
+  const hasContour = Array.isArray(p.contourPts) && p.contourPts.length >= 2;
   ctx.save();
-  ctx.beginPath(); ctx.roundRect(x+1,y+1,w-2,h-2,3); ctx.clip();
+  ctx.beginPath(); safeRoundRect(ctx, x+1,y+1,w-2,h-2,3); ctx.clip();
 
   const accent = COLORS[p.ci] || '#2563EB';
-  // Top-left sequence badge (#1, #2...) when piece is large enough
-  if(w>54 && h>34 && idx){
+  const hasTopBadge = !!(w>56 && h>32 && idx);
+  let badgeRightX = x + 4;
+
+  // Top-left sequence badge (#1, #2...)
+  if(hasTopBadge){
     const tag = '#' + idx;
-    ctx.font = 'bold 9px "JetBrains Mono", monospace';
-    const tw = ctx.measureText(tag).width + 8;
+    ctx.font = '700 9px "JetBrains Mono", monospace';
+    const tw = Math.ceil(ctx.measureText(tag).width) + 8;
     ctx.fillStyle = accent;
-    ctx.beginPath(); ctx.roundRect(x+4, y+4, tw, 14, 3); ctx.fill();
+    ctx.beginPath(); safeRoundRect(ctx, x+5, y+6, tw, 14, 3); ctx.fill();
     ctx.fillStyle = '#FFFFFF';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(tag, x+4+tw/2, y+11.5);
+    ctx.fillText(tag, x+5+tw/2, y+13.5);
+    badgeRightX = x + 5 + tw + 4;
+  }
+
+  // If this piece has a custom DXF contour, keep the silhouette unobstructed and place label cleanly in a corner
+  if(hasContour){
+    const lbl = `${p.name} (${p.w}×${p.h})`;
+    ctx.font = '700 9.5px "JetBrains Mono", monospace';
+    const lw = Math.min(w - 14, Math.ceil(ctx.measureText(lbl).width) + 10);
+    if(lw > 36 && h > 22){
+      const lx = Math.max(badgeRightX, x + w - lw - 5);
+      const ly = y + 5;
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+      ctx.beginPath(); safeRoundRect(ctx, lx, ly, lw, 15, 3); ctx.fill();
+      ctx.fillStyle = '#F8FAFC';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(lbl, lx + lw/2, ly + 8, lw - 6);
+    }
+    ctx.restore();
+    return;
+  }
+
+  // Width dimension cleanly centered along top inside piece
+  const dfs = Math.max(8.5, Math.min(10.5, w/10));
+  const wText = p.w + ' mm';
+  ctx.font = `700 ${Math.round(dfs)}px "JetBrains Mono", monospace`;
+  const wTextW = Math.ceil(ctx.measureText(wText).width);
+  if(w > 54 && h > 24 && (wTextW + 10 < (w - (badgeRightX - x)))){
+    const pillW = wTextW + 8;
+    const pillH = 14;
+    const idealX = Math.round(x + w/2 - pillW/2);
+    const px = Math.max(badgeRightX, Math.min(x + w - pillW - 4, idealX));
+    const py = y + 6;
+    ctx.fillStyle = 'rgba(255,255,255,0.78)';
+    ctx.beginPath(); safeRoundRect(ctx, px, py, pillW, pillH, 3); ctx.fill();
+    ctx.fillStyle = '#0F172A';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(wText, px + pillW/2, py + pillH/2 + 0.5);
+  }
+
+  // Height dimension cleanly along left edge BELOW the top badge
+  const topSafeY = hasTopBadge ? (y + 24) : (y + 8);
+  const botSafeY = y + h - 6;
+  const availVert = botSafeY - topSafeY;
+  const hText = p.h + ' mm';
+  ctx.font = `700 ${Math.round(dfs)}px "JetBrains Mono", monospace`;
+  const hTextW = Math.ceil(ctx.measureText(hText).width);
+  if(h > 44 && w > 30 && availVert > (hTextW + 6)){
+    const midY = Math.round(topSafeY + availVert / 2);
+    ctx.save();
+    ctx.fillStyle = 'rgba(255,255,255,0.72)';
+    ctx.beginPath(); safeRoundRect(ctx, x+4, midY - hTextW/2 - 2, 13, hTextW + 4, 2.5); ctx.fill();
+    ctx.translate(x + 10.5, midY);
+    ctx.rotate(-Math.PI/2);
+    ctx.fillStyle = '#334155';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(hText, 0, 0);
+    ctx.restore();
   }
 
   // Piece name centered cleanly
-  const fs = Math.max(9.5, Math.min(13.5, Math.min(w/7.5, h/3.2)));
+  const fs = Math.max(9.5, Math.min(13.5, Math.min(w/7.8, h/3.4)));
   ctx.fillStyle = '#0F172A';
   ctx.font = `700 ${Math.round(fs)}px "Plus Jakarta Sans", sans-serif`;
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  const nameY = (h > 46) ? (y + h/2 - 2) : (y + h/2);
-  ctx.fillText(p.name, Math.round(x+w/2), Math.round(nameY));
-
-  // Width dimension cleanly INSIDE top edge (never straddling border)
-  const dfs = Math.max(8.5, Math.min(11, w/9.5));
-  ctx.font = `700 ${Math.round(dfs)}px "JetBrains Mono", monospace`;
-  if(w > 46 && h > 26){
-    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-    const wy = y + 4;
-    ctx.strokeStyle = 'rgba(255,255,255,0.92)'; ctx.lineWidth = 3; ctx.lineJoin = 'round';
-    ctx.strokeText(p.w + ' mm', Math.round(x+w/2), Math.round(wy));
-    ctx.fillStyle = '#1E293B';
-    ctx.fillText(p.w + ' mm', Math.round(x+w/2), Math.round(wy));
-  }
-
-  // Height dimension cleanly INSIDE left edge
-  if(h > 46 && w > 28){
-    ctx.save();
-    ctx.translate(x + 10, Math.round(y + h/2));
-    ctx.rotate(-Math.PI/2);
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.strokeStyle = 'rgba(255,255,255,0.92)'; ctx.lineWidth = 3; ctx.lineJoin = 'round';
-    ctx.strokeText(p.h + ' mm', 0, 0);
-    ctx.fillStyle = '#1E293B';
-    ctx.fillText(p.h + ' mm', 0, 0);
-    ctx.restore();
-  }
+  const nameX = x + w/2 + (h > 48 && w > 64 ? 4 : 0);
+  const nameY = y + h/2 + (hasTopBadge ? 3 : 0);
+  ctx.fillText(p.name, Math.round(nameX), Math.round(nameY));
 
   ctx.restore();
 }
 
 function loadSampleProject(){
-  const pn=$('project-name'); if(pn) pn.value='Mutfak Alt Modül (Örnek)';
-  const bw=$('bw'); if(bw) bw.value=2800;
-  const bh=$('bh'); if(bh) bh.value=2100;
+  const pn=$('project-name'); if(pn) pn.value='Örnek Kesim Projesi';
   const kerf=$('kerf'); if(kerf) kerf.value=3;
   const trim=$('trim-margin'); if(trim) trim.value=5;
+  materials = [
+    { id: 'mat_1', name: '18mm Beyaz MDF', w: 2800, h: 2100, thickness: 18, ebWidth: 22, price: 850, colorHex: '#2563EB' },
+    { id: 'mat_2', name: '18mm Meşe MDF', w: 2800, h: 2100, thickness: 18, ebWidth: 22, price: 1180, colorHex: '#D97706' },
+    { id: 'mat_3', name: '8mm Beyaz MDF', w: 2800, h: 2100, thickness: 8, ebWidth: 16, price: 420, colorHex: '#059669' }
+  ];
+  activeMaterialId = 'mat_1';
+  syncPlakaInputsFromMaterial(materials[0]);
   pieces=[
-    {name:'Yan Dikme',w:720,h:560,qty:4,id:Date.now()+1,ci:0,grain:'yatay'},
-    {name:'Alt / Üst Tabla',w:764,h:560,qty:4,id:Date.now()+2,ci:1,grain:'yatay'},
-    {name:'İç Raf',w:762,h:520,qty:4,id:Date.now()+3,ci:2,grain:'yatay'},
-    {name:'Kapak (MDF)',w:716,h:396,qty:4,id:Date.now()+4,ci:3,grain:'dikey'},
-    {name:'Baza / Kayıt',w:764,h:100,qty:4,id:Date.now()+5,ci:4,grain:'yatay'}
+    {name:'Parça A-1',w:720,h:560,qty:4,id:Date.now()+1,ci:0,matId:'mat_1'},
+    {name:'Parça A-2',w:764,h:560,qty:4,id:Date.now()+2,ci:1,matId:'mat_1'},
+    {name:'Parça A-3',w:762,h:520,qty:4,id:Date.now()+3,ci:2,matId:'mat_1'},
+    {name:'Parça A-4',w:764,h:100,qty:4,id:Date.now()+4,ci:4,matId:'mat_1'},
+    {name:'Parça B-1',w:716,h:396,qty:4,id:Date.now()+5,ci:3,matId:'mat_2'},
+    {name:'Parça B-2',w:796,h:180,qty:3,id:Date.now()+6,ci:5,matId:'mat_2'},
+    {name:'Parça C-1',w:792,h:712,qty:2,id:Date.now()+7,ci:6,matId:'mat_3'}
   ];
   ebSettings={};
-  const bwVal=val('eb-width',22);
-  pieces.forEach((p,idx)=>{
-    ebSettings[p.id] = idx===3 ? {t:bwVal,b:bwVal,l:bwVal,r:bwVal} : {t:bwVal,b:0,l:0,r:0};
+  pieces.forEach(p=>{
+    if(p.matId === 'mat_2') ebSettings[p.id] = {t:22,b:22,l:22,r:22};
+    else if(p.matId === 'mat_1') ebSettings[p.id] = {t:22,b:0,l:0,r:0};
+    else ebSettings[p.id] = {t:0,b:0,l:0,r:0};
   });
-  renderPieceList();
+  renderMaterialList();
+  window.renderPieceList();
   const ob=$('opt-btn'); if(ob) ob.disabled=false;
   const cb=$('clear-btn'); if(cb) cb.style.display='';
   optimize();
-  notify('⚡ Örnek mutfak modülü yüklendi ve optimize edildi');
+  notify('⚡ Örnek proje yüklendi ve optimize edildi');
 }
 
-let currentBoardPage = 0;
+let currentBoardPage = -1; // -1 = tüm plakaları göster
 
 function setBoardPage(idx){
   if(!boards.length) return;
-  currentBoardPage = Math.max(0, Math.min(boards.length - 1, idx));
+  if(idx < 0){
+    currentBoardPage = -1;
+  } else {
+    currentBoardPage = Math.max(0, Math.min(boards.length - 1, idx));
+  }
   const cards = document.querySelectorAll('#view-gorsel .board-card');
   cards.forEach((c, i)=>{
-    c.style.display = (i === currentBoardPage) ? 'block' : 'none';
+    c.style.display = (currentBoardPage === -1 || i === currentBoardPage) ? 'block' : 'none';
   });
   const lbl = $('sheet-page-indicator');
-  if(lbl) lbl.textContent = `Sayfa ${currentBoardPage + 1} / ${boards.length}`;
+  if(lbl) lbl.textContent = (currentBoardPage === -1) ? `Tüm Plakalar (${boards.length})` : `Plaka ${currentBoardPage + 1} / ${boards.length}`;
   const prevBtn = $('sheet-prev-btn');
   const nextBtn = $('sheet-next-btn');
   if(prevBtn) prevBtn.disabled = (currentBoardPage <= 0);
-  if(nextBtn) nextBtn.disabled = (currentBoardPage >= boards.length - 1);
-  document.querySelectorAll('#view-gorsel .pager-pill').forEach((p, i)=>{
-    p.classList.toggle('active', i === currentBoardPage);
+  if(nextBtn) nextBtn.disabled = (currentBoardPage === -1 || currentBoardPage >= boards.length - 1);
+  document.querySelectorAll('#view-gorsel .pager-pill').forEach((p)=>{
+    const pIdx = parseInt(p.dataset.page, 10);
+    p.classList.toggle('active', pIdx === currentBoardPage);
   });
+}
+
+function drawSheetBase(ctx, OX, OY, bW, bH){
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,0.55)';
+  ctx.shadowBlur = 22;
+  ctx.shadowOffsetX = 0;
+  ctx.shadowOffsetY = 8;
+  const baseGrad = ctx.createLinearGradient(OX, OY, OX + bW, OY + bH);
+  baseGrad.addColorStop(0, '#FFFFFF');
+  baseGrad.addColorStop(1, '#F8FAFC');
+  ctx.fillStyle = baseGrad;
+  ctx.fillRect(OX, OY, bW, bH);
+  ctx.restore();
+
+  // Subtle 100mm engineering grid on clean board surface
+  ctx.save();
+  ctx.beginPath(); ctx.rect(OX, OY, bW, bH); ctx.clip();
+  ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+  ctx.lineWidth = 1;
+  const step = Math.max(16, Math.round(bW / 28));
+  for(let gx = OX + step; gx < OX + bW; gx += step){
+    ctx.beginPath(); ctx.moveTo(gx, OY); ctx.lineTo(gx, OY + bH); ctx.stroke();
+  }
+  for(let gy = OY + step; gy < OY + bH; gy += step){
+    ctx.beginPath(); ctx.moveTo(OX, gy); ctx.lineTo(OX + bW, gy); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawOnePiece(ctx2, p, progress, OX, OY, seqNum, scale){
+  const scScale = scale || 0.25;
+  const x = OX + (p.x || 0) * scScale;
+  const y = OY + (p.y || 0) * scScale;
+  const w = Math.max(6, (p.w || 100) * scScale);
+  const h = Math.max(6, (p.h || 100) * scScale);
+  const ci = (typeof p.ci === 'number' && COLORS[p.ci]) ? p.ci : 0;
+
+  ctx2.save();
+  ctx2.globalAlpha = Math.max(0.15, Math.min(1, progress));
+
+  // Main piece fill & border
+  ctx2.fillStyle = COLORS_LITE[ci] || '#E6F1FB';
+  ctx2.beginPath();
+  safeRoundRect(ctx2, x + 0.5, y + 0.5, Math.max(2, w - 1), Math.max(2, h - 1), 3);
+  ctx2.fill();
+
+  ctx2.strokeStyle = COLORS[ci] || '#2563EB';
+  ctx2.lineWidth = 2;
+  ctx2.beginPath();
+  safeRoundRect(ctx2, x + 0.5, y + 0.5, Math.max(2, w - 1), Math.max(2, h - 1), 3);
+  ctx2.stroke();
+
+  // Top color accent strip
+  if(h > 10){
+    ctx2.save();
+    ctx2.beginPath();
+    safeRoundRect(ctx2, x + 0.5, y + 0.5, Math.max(2, w - 1), Math.max(2, h - 1), 3);
+    ctx2.clip();
+    ctx2.fillStyle = COLORS[ci] || '#2563EB';
+    ctx2.fillRect(x, y, w, 4);
+    ctx2.restore();
+  }
+
+  // DXF contour geometry if present (exact normalized DXF coordinates)
+  if(Array.isArray(p.contourPts) && p.contourPts.length >= 2 && w > 4 && h > 4){
+    ctx2.save();
+    const padX = Math.min(2, w * 0.02);
+    const padY = Math.min(2, h * 0.02);
+    const innerW = Math.max(2, w - padX * 2);
+    const innerH = Math.max(2, h - padY * 2);
+    const mapped = p.contourPts.map(pt => {
+      const u = p.rot ? pt.ny : pt.nx;
+      const v = p.rot ? (1 - pt.nx) : (1 - pt.ny);
+      return {
+        x: x + padX + u * innerW,
+        y: y + padY + v * innerH,
+        breakMove: !!pt.breakMove
+      };
+    });
+
+    ctx2.beginPath();
+    mapped.forEach((curr, idx) => {
+      if(idx === 0 || curr.breakMove){
+        ctx2.moveTo(curr.x, curr.y);
+      } else {
+        ctx2.lineTo(curr.x, curr.y);
+      }
+    });
+
+    ctx2.strokeStyle = '#9A3412';
+    ctx2.lineWidth = 2.2;
+    ctx2.lineJoin = 'round';
+    ctx2.lineCap = 'round';
+    ctx2.stroke();
+    ctx2.restore();
+  }
+
+  drawPieceLabels(ctx2, p, x, y, w, h, scScale, seqNum);
+  ctx2.restore();
 }
 
 function renderVisual(BW,BH,KERF){
   const el=$('view-gorsel'); if(!el) return;
   el.innerHTML='';
-  if(currentBoardPage >= boards.length) currentBoardPage = Math.max(0, boards.length - 1);
+  if(currentBoardPage >= boards.length) currentBoardPage = -1;
 
   if(boards.length > 1){
     const pager = document.createElement('div');
     pager.className = 'sheet-pager-bar';
     pager.innerHTML = `
       <div class="sheet-pager-controls">
-        <button class="pager-arrow-btn" id="sheet-prev-btn" onclick="setBoardPage(currentBoardPage - 1)" ${currentBoardPage<=0?'disabled':''}>◀ Önceki Sayfa</button>
-        <span id="sheet-page-indicator" style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:800;padding:0 10px;color:var(--text)">Sayfa ${currentBoardPage + 1} / ${boards.length}</span>
-        <button class="pager-arrow-btn" id="sheet-next-btn" onclick="setBoardPage(currentBoardPage + 1)" ${currentBoardPage>=boards.length-1?'disabled':''}>Sonraki Sayfa ▶</button>
+        <button class="pager-arrow-btn" id="sheet-prev-btn" onclick="setBoardPage(currentBoardPage - 1)" ${currentBoardPage<=0?'disabled':''}>◀ Önceki</button>
+        <span id="sheet-page-indicator" style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:800;padding:0 10px;color:var(--text)">${currentBoardPage===-1?`Tüm Plakalar (${boards.length})`:`Plaka ${currentBoardPage + 1} / ${boards.length}`}</span>
+        <button class="pager-arrow-btn" id="sheet-next-btn" onclick="setBoardPage(currentBoardPage + 1)" ${(currentBoardPage===-1||currentBoardPage>=boards.length-1)?'disabled':''}>Sonraki ▶</button>
       </div>
       <div class="pager-pills">
-        ${boards.map((_, idx)=>`<button class="pager-pill ${idx===currentBoardPage?'active':''}" onclick="setBoardPage(${idx})">Plaka #${String(idx+1).padStart(2,'0')}</button>`).join('')}
+        <button class="pager-pill ${currentBoardPage===-1?'active':''}" data-page="-1" onclick="setBoardPage(-1)">Tümü (${boards.length})</button>
+        ${boards.map((b, idx)=>{
+          const shortMat = (b.matName||'Plaka').split('(')[0].trim();
+          const dotCol = b.matColor || '#D97706';
+          return `<button class="pager-pill ${idx===currentBoardPage?'active':''}" data-page="${idx}" onclick="setBoardPage(${idx})" style="display:inline-flex;align-items:center;gap:5px">
+            <span style="width:7px;height:7px;border-radius:2px;background:${idx===currentBoardPage?'#fff':dotCol};display:inline-block"></span>
+            #${String(idx+1).padStart(2,'0')} · ${shortMat}
+          </button>`;
+        }).join('')}
       </div>
     `;
     el.appendChild(pager);
@@ -2257,37 +2884,47 @@ function renderVisual(BW,BH,KERF){
   const MARGIN=52;
   let globalPieceSeq = 1;
   boards.forEach((board,bi)=>{
+    const bBW = board.bw || BW;
+    const bBH = board.bh || BH;
+    const bMatName = board.matName || getActiveMaterial().name;
+    const bMatColor = board.matColor || getActiveMaterial().colorHex;
     const boardStartSeq = globalPieceSeq;
     globalPieceSeq += board.placed.length;
     const usedA=board.placed.reduce((s,p)=>s+p.w*p.h,0);
-    const eff=Math.round(usedA/(BW*BH)*100);
+    const eff=Math.round(usedA/(bBW*bBH)*100);
     const wastePct = Math.max(0, 100 - eff);
     const usedM2 = (usedA/1e6).toFixed(2);
-    const wasteM2 = ((BW*BH - usedA)/1e6).toFixed(2);
-    const div=document.createElement('div'); div.className='board-card'; div.style.display = (bi === currentBoardPage) ? 'block' : 'none';
+    const wasteM2 = ((bBW*bBH - usedA)/1e6).toFixed(2);
+    const div=document.createElement('div'); div.className='board-card'; div.style.display = (currentBoardPage === -1 || bi === currentBoardPage) ? 'block' : 'none';
     div.innerHTML=`<div class="board-hdr" style="justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--border)">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-        <span style="background:#0F172A;color:#F59E0B;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:800;padding:3px 9px;border-radius:6px;letter-spacing:.5px">PLAKA #${String(bi+1).padStart(2,'0')}</span>
-        <span class="badge badge-blue" style="font-family:'JetBrains Mono',monospace">${BW} × ${BH} mm</span>
+        <span style="background:linear-gradient(135deg,#0F172A,#1E293B);color:#F59E0B;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:800;padding:4px 10px;border-radius:6px;letter-spacing:.5px;box-shadow:0 2px 6px rgba(0,0,0,.2)">PLAKA #${String(bi+1).padStart(2,'0')}</span>
+        <span class="badge" style="background:${bMatColor}18;color:${bMatColor};border:1px solid ${bMatColor}55;font-weight:800">● ${bMatName}</span>
+        <span class="badge badge-blue" style="font-family:'JetBrains Mono',monospace">${bBW} × ${bBH} mm</span>
         <span class="badge badge-teal">%${eff} verimli (${usedM2} m²)</span>
         <span class="badge badge-amber">${board.placed.length} parça</span>
-        ${grainDir!=='yok'?`<span class="badge" style="background:var(--bg3);color:var(--text2);border:1px solid var(--border)">${grainDir==='yatay'?'↔':'↕'} Lif: ${grainDir}</span>`:''}
       </div>
-      <div style="display:flex;align-items:center;gap:10px;min-width:210px">
-        <div style="flex:1;height:8px;background:var(--bg3);border-radius:5px;overflow:hidden;border:1px solid var(--border)">
-          <div style="height:100%;width:${eff}%;background:linear-gradient(90deg,#059669,#10B981);border-radius:5px"></div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:6px">
+          <button class="btn btn-blue btn-sm sim-play-btn" id="hdr-sim-btn-${bi}">▶ Kesim Simülasyonu</button>
+          <button class="btn btn-sm" id="hdr-sim-reset-${bi}" onclick="stopCutSimulation()" title="Simülasyonu sıfırla">↺</button>
         </div>
-        <span style="font-size:10.5px;font-weight:700;color:var(--text2);font-family:'JetBrains Mono',monospace">Fire %${wastePct} (${wasteM2} m²)</span>
+        <div style="display:flex;align-items:center;gap:8px;min-width:170px">
+          <div style="flex:1;height:8px;background:var(--bg3);border-radius:5px;overflow:hidden;border:1px solid var(--border)">
+            <div style="height:100%;width:${eff}%;background:linear-gradient(90deg,#059669,#10B981);border-radius:5px"></div>
+          </div>
+          <span style="font-size:10.5px;font-weight:700;color:var(--text2);font-family:'JetBrains Mono',monospace">Fire %${wastePct} (${wasteM2} m²)</span>
+        </div>
       </div>
     </div>`;
 
     const canvas=document.createElement('canvas');
     const mainW = el.clientWidth || (window.innerWidth - 440);
     const availW = Math.max(360, mainW - 56);
-    const maxSheetH = Math.min(560, Math.max(380, Math.round(availW * (BH / BW) * 0.86)));
-    const scale = Math.min((availW - MARGIN) / BW, (maxSheetH - MARGIN) / BH);
-    const CW = Math.round(BW * scale) + MARGIN + 16;
-    const CH = Math.round(BH * scale) + MARGIN + 24;
+    const maxSheetH = Math.min(560, Math.max(380, Math.round(availW * (bBH / bBW) * 0.86)));
+    const scale = Math.min((availW - MARGIN) / bBW, (maxSheetH - MARGIN) / bBH);
+    const CW = Math.round(bBW * scale) + MARGIN + 16;
+    const CH = Math.round(bBH * scale) + MARGIN + 24;
     const DPR=window.devicePixelRatio||1;
     canvas.width=Math.round(CW*DPR);
     canvas.height=Math.round(CH*DPR);
@@ -2332,7 +2969,7 @@ function renderVisual(BW,BH,KERF){
 
     const hud=document.createElement('div');
     hud.className='cad-hud-bar';
-    hud.innerHTML=`<span style="color:#10B981">●</span><span>PLAKA <strong>#${bi+1}</strong></span><span>|</span><span>${BW}×${BH} mm · Kerf ${KERF} mm · Parça üzerine gelin</span>`;
+    hud.innerHTML=`<span style="color:#10B981">●</span><span>PLAKA <strong>#${bi+1}</strong></span><span>|</span><span>${bBW}×${bBH} mm · Kerf ${KERF} mm · Parça üzerine gelin</span>`;
 
     wrap.addEventListener('wheel',e=>{
       e.preventDefault();
@@ -2385,7 +3022,7 @@ function renderVisual(BW,BH,KERF){
           hud.innerHTML=`<span style="color:#F59E0B">◆</span><span><strong>#${boardStartSeq+hitIdx} ${hit.name}</strong></span><span>|</span><span>ÖLÇÜ: <strong>${hit.w}×${hit.h} mm</strong></span><span>|</span><span>KONUM: <strong>X:${hit.x} Y:${hit.y}</strong></span>${bList.length?`<span>|</span><span>BANT: <strong>${bList.join(',')}</strong></span>`:''}`;
           wrap.style.cursor='crosshair';
         } else {
-          hud.innerHTML=`<span style="color:#10B981">●</span><span>PLAKA <strong>#${bi+1}</strong></span><span>|</span><span>${BW}×${BH} mm · Kerf ${KERF} mm</span>`;
+          hud.innerHTML=`<span style="color:#10B981">●</span><span>PLAKA <strong>#${bi+1}</strong></span><span>|</span><span>${bBW}×${bBH} mm · Kerf ${KERF} mm</span>`;
           wrap.style.cursor='grab';
         }
         drawFullBoard(1);
@@ -2433,87 +3070,91 @@ function renderVisual(BW,BH,KERF){
         leg.innerHTML+=`<div class="legend-item"><span class="dot" style="background:${COLORS[p.ci]}"></span>${p.name}</div>`;
       }
     });
-    leg.innerHTML+=`<div class="legend-item"><span class="dot" style="background:repeating-linear-gradient(45deg,#cbd5e1,#cbd5e1 2px,#f1f5f9 2px,#f1f5f9 6px);border:1px solid #94a3b8"></span>Fire alanı</div>`;
+
     leg.innerHTML+=`<div class="legend-item"><span class="dot" style="background:#dc2626"></span>Kenar bant / Trim sınırı</div>`;
-    div.appendChild(leg);
+    const simStatus = document.createElement('div');
+    simStatus.className = 'cut-sim-status';
+    const idleMsg = `Giyotin kesim hattı hazır · ${board.placed.length} parça`;
+    simStatus.dataset.idleText = idleMsg;
+    simStatus.textContent = idleMsg;
+    const hdrSimBtn = div.querySelector(`#hdr-sim-btn-${bi}`);
+    if(hdrSimBtn){
+      hdrSimBtn.onclick = ()=>toggleCutSimulation(bi, board, bBW, bBH, KERF, scale, MARGIN, 26, drawFullBoard, setSimOverlay, simStatus, hdrSimBtn);
+    }
+
+    div.append(leg, simStatus);
     const notes=[];
     if(KERF>0) notes.push(`Testere payı: ${KERF} mm dahil`);
     if(grainDir!=='yok') notes.push(`Lif yönü kısıtı aktif (${grainDir})`);
     if(notes.length){const n=document.createElement('div');n.style.cssText='font-size:11px;color:var(--text3);margin-top:5px';n.textContent=notes.join(' · ');div.appendChild(n);}
-    el.appendChild(div);
-
-    function drawSheetBase(ctx, OX, OY, bW, bH){
-      // Soft realistic board elevation shadow on dark CAD table
-      ctx.save();
-      ctx.shadowColor = 'rgba(0,0,0,0.55)';
-      ctx.shadowBlur = 18;
-      ctx.shadowOffsetX = 0;
-      ctx.shadowOffsetY = 6;
-      ctx.fillStyle = '#F7F3EB'; // Warm natural MDF/birch sheet base
-      ctx.fillRect(OX, OY, bW, bH);
-      ctx.restore();
-
-      // Diagonal waste hatching across unused board surface
-      ctx.save();
-      ctx.beginPath(); ctx.rect(OX,OY,bW,bH); ctx.clip();
-      ctx.strokeStyle='rgba(100,116,139,0.22)'; ctx.lineWidth=1;
-      const hs=8;
-      for(let d=-(bH+bW);d<bW+bH;d+=hs){
-        ctx.beginPath(); ctx.moveTo(OX+d,OY); ctx.lineTo(OX+d+bH,OY+bH); ctx.stroke();
-      }
-      // Subtle board grain texture lines
-      if(grainDir!=='yok'){
-        ctx.strokeStyle='rgba(180,140,80,0.16)'; ctx.lineWidth=1; ctx.setLineDash([8,12]);
-        const gs=Math.round(70*scale);
-        if(grainDir==='yatay'){
-          for(let y2=gs;y2<bH;y2+=gs){ctx.beginPath();ctx.moveTo(OX,OY+y2);ctx.lineTo(OX+bW,OY+y2);ctx.stroke();}
-        } else {
-          for(let x2=gs;x2<bW;x2+=gs){ctx.beginPath();ctx.moveTo(OX+x2,OY);ctx.lineTo(OX+x2,OY+bH);ctx.stroke();}
-        }
-        ctx.setLineDash([]);
-      }
-      ctx.restore();
+    let simOverlayState = null;
+    function setSimOverlay(st){
+      simOverlayState = st;
+      drawFullBoard(1);
     }
 
-    function drawOnePiece(ctx2, p, progress, OX, OY, seqNum){
-      const x=Math.round(OX+p.x*scale), y=Math.round(OY+p.y*scale);
-      const w=Math.round(p.w*scale), h=Math.round(p.h*scale);
-      const isHover = (hoveredPiece === p);
-      ctx2.save();
-      ctx2.globalAlpha=progress;
-      ctx2.translate(Math.round(x+w/2), Math.round(y+h/2));
-      const sc=0.97+0.03*progress;
-      ctx2.scale(sc,sc);
-      ctx2.translate(-Math.round(w/2),-Math.round(h/2));
-      const lx=0,ly=0;
+    el.appendChild(div);
+    drawFullBoard(1);
+    setTimeout(()=>{ if(canvas.isConnected) drawFullBoard(1); }, 80);
+    if(typeof ResizeObserver !== 'undefined'){
+      const ro = new ResizeObserver(()=>{
+        if(canvas.isConnected) drawFullBoard(1);
+      });
+      ro.observe(wrap);
+    }
 
-      // Rich crisp piece fill with subtle top highlight
-      const grad = ctx2.createLinearGradient(0, 0, 0, h);
-      if(isHover){
-        grad.addColorStop(0, '#FEF3C7');
-        grad.addColorStop(1, '#FDE68A');
+    function drawSimCutOverlay(ctx, OX, OY, bW, bH, st){
+      const op = st.op;
+      const t = st.t !== undefined ? st.t : 1;
+      ctx.save();
+      let x1, y1, x2, y2;
+      if(op.type === 'h'){
+        y1 = y2 = Math.round(OY + op.yMm * scale);
+        x1 = OX;
+        x2 = OX + bW;
       } else {
-        grad.addColorStop(0, '#FFFFFF');
-        grad.addColorStop(1, COLORS_LITE[p.ci]);
+        x1 = x2 = Math.round(OX + op.xMm * scale);
+        y1 = Math.round(OY + op.yStartMm * scale);
+        y2 = Math.round(OY + op.yEndMm * scale);
       }
-      ctx2.fillStyle = grad;
-      ctx2.strokeStyle = isHover ? '#D97706' : COLORS[p.ci];
-      ctx2.lineWidth = isHover ? 2.5 : 1.75;
-      ctx2.beginPath(); ctx2.roundRect(lx+0.5,ly+0.5,w-1,h-1,3); ctx2.fill(); ctx2.stroke();
+      const curX = x1 + (x2 - x1) * t;
+      const curY = y1 + (y2 - y1) * t;
 
-      // Subtle top accent bar matching piece color
-      if(h > 14){
-        ctx2.save();
-        ctx2.beginPath(); ctx2.roundRect(lx+0.5,ly+0.5,w-1,h-1,3); ctx2.clip();
-        ctx2.fillStyle = isHover ? '#D97706' : COLORS[p.ci];
-        ctx2.fillRect(0, 0, w, 3);
-        ctx2.restore();
+      // Guide dashed preview ahead of blade
+      ctx.strokeStyle = 'rgba(239, 68, 68, 0.35)';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Hot glowing cut kerf behind blade
+      ctx.strokeStyle = '#EF4444';
+      ctx.lineWidth = 3.2;
+      ctx.shadowColor = '#F97316';
+      ctx.shadowBlur = 12;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(curX, curY); ctx.stroke();
+
+      // Glowing Circular Saw / Laser Head at (curX, curY)
+      if(t < 1){
+        ctx.shadowColor = '#FBBF24';
+        ctx.shadowBlur = 18;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.arc(curX, curY, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#F59E0B';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(curX, curY, 9, 0, Math.PI * 2); ctx.stroke();
+
+        // Sparks flying off the blade
+        for(let sp = 0; sp < 7; sp++){
+          const ang = (sp * 0.9) + (t * 14);
+          const dist = 7 + ((sp * 5 + t * 23) % 16);
+          const sx = curX - Math.cos(ang) * dist;
+          const sy = curY - Math.sin(ang) * dist;
+          ctx.fillStyle = sp % 2 === 0 ? '#FDE047' : '#FB923C';
+          ctx.beginPath(); ctx.arc(sx, sy, 1.8, 0, Math.PI * 2); ctx.fill();
+        }
       }
-
-
-
-      drawPieceLabels(ctx2,p,lx,ly,w,h,scale,seqNum);
-      ctx2.restore();
+      ctx.restore();
     }
 
     function drawBoardChrome(ctx, OX, OY, bW, bH){
@@ -2522,8 +3163,8 @@ function renderVisual(BW,BH,KERF){
       if(TRIM_MM > 0){
         const tx = OX + Math.round(TRIM_MM * scale);
         const ty = OY + Math.round(TRIM_MM * scale);
-        const tw = Math.max(2, Math.round((BW - TRIM_MM*2) * scale));
-        const th = Math.max(2, Math.round((BH - TRIM_MM*2) * scale));
+        const tw = Math.max(2, Math.round((bBW - TRIM_MM*2) * scale));
+        const th = Math.max(2, Math.round((bBH - TRIM_MM*2) * scale));
         ctx.save();
         ctx.strokeStyle = '#EF4444';
         ctx.lineWidth = 1.2;
@@ -2556,82 +3197,834 @@ function renderVisual(BW,BH,KERF){
       ctx.strokeStyle='#F59E0B'; ctx.lineWidth=1.8;
       ctx.strokeRect(OX,OY,bW,bH);
 
-      // High-contrast CAD dimension lines on dark drafting stage
-      const dimCol = '#E2E8F0';
-      ctx.fillStyle=dimCol; ctx.font='bold 11px "JetBrains Mono", monospace';
-      ctx.textAlign='center'; ctx.textBaseline='bottom';
-      ctx.strokeStyle='#94A3B8'; ctx.lineWidth=1;
-      ctx.beginPath(); ctx.moveTo(OX,OY-7); ctx.lineTo(OX+bW,OY-7); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(OX,OY-11); ctx.lineTo(OX,OY-3); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(OX+bW,OY-11); ctx.lineTo(OX+bW,OY-3); ctx.stroke();
-      ctx.fillText(BW+' mm',OX+bW/2,OY-10);
-
-      // Left Height dimension
+      // CAD Millimeter Tick Marks along Top & Left edges
       ctx.save();
-      ctx.fillStyle=dimCol; ctx.font='bold 11px "JetBrains Mono", monospace';
-      ctx.translate(OX-22,OY+bH/2);
-      ctx.rotate(-Math.PI/2);
-      ctx.textAlign='center'; ctx.textBaseline='middle';
-      ctx.fillText(BH+' mm',0,0);
+      ctx.strokeStyle = 'rgba(148,163,184,0.35)';
+      ctx.lineWidth = 1;
+      for(let mm = 200; mm < bBW; mm += 200){
+        const tx = Math.round(OX + mm * scale);
+        const isMajor = (mm % 500 === 0);
+        ctx.beginPath(); ctx.moveTo(tx, OY - (isMajor ? 5 : 3)); ctx.lineTo(tx, OY); ctx.stroke();
+      }
+      for(let mm = 200; mm < bBH; mm += 200){
+        const ty = Math.round(OY + mm * scale);
+        const isMajor = (mm % 500 === 0);
+        ctx.beginPath(); ctx.moveTo(OX - (isMajor ? 5 : 3), ty); ctx.lineTo(OX, ty); ctx.stroke();
+      }
       ctx.restore();
-      ctx.strokeStyle='#94A3B8'; ctx.lineWidth=1;
-      ctx.beginPath(); ctx.moveTo(OX-7,OY); ctx.lineTo(OX-7,OY+bH); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(OX-11,OY); ctx.lineTo(OX-3,OY); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(OX-11,OY+bH); ctx.lineTo(OX-3,OY+bH); ctx.stroke();
 
-      // CAD Origin Datum (0,0)
+      // High-contrast CAD dimension lines on dark drafting stage
+      const dimCol = '#F8FAFC';
+      const wLabel = bBW + ' mm';
+      ctx.font = '700 11px "JetBrains Mono", monospace';
+      const wBadgeW = Math.ceil(ctx.measureText(wLabel).width) + 14;
+      ctx.strokeStyle='#64748B'; ctx.lineWidth=1;
+      ctx.beginPath(); ctx.moveTo(OX,OY-11); ctx.lineTo(OX+bW,OY-11); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(OX,OY-16); ctx.lineTo(OX,OY-6); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(OX+bW,OY-16); ctx.lineTo(OX+bW,OY-6); ctx.stroke();
+      ctx.fillStyle = '#0F172A';
+      ctx.beginPath(); safeRoundRect(ctx, Math.round(OX + bW/2 - wBadgeW/2), OY - 20, wBadgeW, 18, 4); ctx.fill();
+      ctx.strokeStyle = 'rgba(245,158,11,0.45)'; ctx.stroke();
+      ctx.fillStyle = dimCol;
+      ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.fillText(wLabel, Math.round(OX+bW/2), OY - 11);
+
+      // Left Height dimension pill
+      const hLabel = bBH + ' mm';
+      const hBadgeH = Math.ceil(ctx.measureText(hLabel).width) + 14;
+      ctx.strokeStyle='#64748B'; ctx.lineWidth=1;
+      ctx.beginPath(); ctx.moveTo(OX-11,OY); ctx.lineTo(OX-11,OY+bH); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(OX-16,OY); ctx.lineTo(OX-6,OY); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(OX-16,OY+bH); ctx.lineTo(OX-6,OY+bH); ctx.stroke();
+      ctx.save();
+      ctx.translate(OX - 26, Math.round(OY + bH/2));
+      ctx.rotate(-Math.PI/2);
+      ctx.fillStyle = '#0F172A';
+      ctx.beginPath(); safeRoundRect(ctx, -hBadgeH/2, -9, hBadgeH, 18, 4); ctx.fill();
+      ctx.strokeStyle = 'rgba(245,158,11,0.45)'; ctx.stroke();
+      ctx.fillStyle = dimCol;
+      ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.fillText(hLabel, 0, 0.5);
+      ctx.restore();
+
+      // CAD Origin Datum (0,0) badge
       ctx.save();
       ctx.fillStyle='#F59E0B';
-      ctx.beginPath(); ctx.arc(OX, OY, 4, 0, Math.PI*2); ctx.fill();
-      ctx.font='bold 9px "JetBrains Mono", monospace';
-      ctx.textAlign='left'; ctx.textBaseline='bottom';
-      ctx.fillText('(0,0)', OX+6, OY-3);
+      ctx.beginPath(); ctx.arc(OX, OY, 4.5, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle='#0F172A';
+      ctx.beginPath(); safeRoundRect(ctx, OX + 7, OY + 5, 34, 15, 3); ctx.fill();
+      ctx.fillStyle='#FCD34D';
+      ctx.font='700 9px "JetBrains Mono", monospace';
+      ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.fillText('(0,0)', OX + 24, OY + 12.5);
       ctx.restore();
     }
+
+
 
     function drawFullBoard(progress){
       const ctx=canvas.getContext('2d');
       ctx.setTransform(DPR,0,0,DPR,0,0);
-      ctx.imageSmoothingEnabled=false;
+      ctx.imageSmoothingEnabled=true;
       ctx.clearRect(0,0,CW,CH);
-      const OX=MARGIN, OY=24;
-      const bW=Math.round(BW*scale), bH=Math.round(BH*scale);
+      const OX=MARGIN, OY=26;
+      const bW=Math.round(bBW*scale), bH=Math.round(bBH*scale);
       drawSheetBase(ctx, OX, OY, bW, bH);
-      board.placed.forEach((p,pi)=>drawOnePiece(ctx,p,progress,OX,OY,boardStartSeq+pi));
+      board.placed.forEach((p,pi)=>{
+        const alpha = simOverlayState ? (simOverlayState.revealed.has(p) ? 1 : 0.22) : progress;
+        drawOnePiece(ctx,p,alpha,OX,OY,boardStartSeq+pi,scale);
+      });
       drawBoardChrome(ctx,OX,OY,bW,bH);
+      if(simOverlayState && simOverlayState.op){
+        drawSimCutOverlay(ctx, OX, OY, bW, bH, simOverlayState);
+      }
     }
 
     requestAnimationFrame(()=>{
-      const ctx=canvas.getContext('2d');
-      ctx.setTransform(DPR,0,0,DPR,0,0);
-      ctx.imageSmoothingEnabled=false;
-      const OX=MARGIN, OY=24;
-      const bW=Math.round(BW*scale), bH=Math.round(BH*scale);
-      drawSheetBase(ctx, OX, OY, bW, bH);
-      drawBoardChrome(ctx,OX,OY,bW,bH);
+      if(canvas.isConnected) drawFullBoard(1);
+    });
+  });
+}
 
-      const totalPcs=board.placed.length;
-      const stagger=Math.min(20, 440/Math.max(totalPcs,1));
-      board.placed.forEach((p,pi)=>{
-        const startT=performance.now()+pi*stagger;
-        const dur=150;
-        const seqNum = boardStartSeq + pi;
-        function animFrame(now){
-          if(!canvas.isConnected) return;
-          const t=Math.max(0,Math.min(1,(now-startT)/dur));
-          if(t<=0){requestAnimationFrame(animFrame);return;}
-          const ease=1-Math.pow(1-t,3);
-          const ctx2=canvas.getContext('2d');
-          ctx2.setTransform(DPR,0,0,DPR,0,0);
-          ctx2.imageSmoothingEnabled=false;
-          drawOnePiece(ctx2,p,ease,OX,OY,seqNum);
-          if(t<1) requestAnimationFrame(animFrame);
-          else if(pi===totalPcs-1) drawBoardChrome(ctx2,OX,OY,bW,bH);
-        }
-        requestAnimationFrame(animFrame);
+
+// ── Interactive 60fps Saw-Blade & Spark Cut Simulation on Board Canvas ─────────
+let _simTimer = null;
+let _simActiveState = null;
+
+function stopCutSimulation(){
+  if(_simTimer){ cancelAnimationFrame(_simTimer); clearTimeout(_simTimer); _simTimer = null; }
+  if(_simActiveState){
+    const { drawFullBoard, setSimOverlay } = _simActiveState;
+    _simActiveState = null;
+    if(setSimOverlay) setSimOverlay(null);
+    if(drawFullBoard) drawFullBoard(1);
+  }
+  document.querySelectorAll('.sim-play-btn').forEach(b=>b.textContent='▶ Kesim Simülasyonu');
+  document.querySelectorAll('.cut-sim-status').forEach(s=>{
+    if(s.dataset.idleText) s.textContent = s.dataset.idleText;
+  });
+}
+
+function toggleCutSimulation(bi, board, bBW, bBH, KERF, scale, OX, OY, drawFullBoard, setSimOverlay, statusEl, btnEl){
+  if(_simActiveState && _simActiveState.bi === bi){
+    stopCutSimulation();
+    return;
+  }
+  stopCutSimulation();
+
+  const sorted = [...board.placed].sort((a,c)=> (a.y - c.y) || (a.x - c.x));
+  const rows = [];
+  sorted.forEach(p=>{
+    let row = rows.find(r=> Math.abs(r.y - p.y) <= Math.max(2, KERF));
+    if(!row){ row = {y: p.y, h: p.h, pieces: []}; rows.push(row); }
+    row.pieces.push(p);
+    row.h = Math.max(row.h, p.h);
+  });
+
+  const ops = [];
+  rows.forEach((row, ri)=>{
+    const yCutMm = Math.min(bBH, row.y + row.h + (KERF/2));
+    ops.push({
+      type: 'h',
+      yMm: yCutMm,
+      label: `Yatay Kesim #${ri+1} — Y: ${Math.round(yCutMm)} mm (${row.pieces.length} parça)`,
+      piecesToReveal: []
+    });
+    const rSorted = [...row.pieces].sort((a,c)=> a.x - c.x);
+    rSorted.forEach(p=>{
+      const xCutMm = Math.min(bBW, p.x + p.w + (KERF/2));
+      ops.push({
+        type: 'v',
+        xMm: xCutMm,
+        yStartMm: row.y,
+        yEndMm: Math.min(bBH, row.y + row.h + KERF),
+        label: `Dikey Kesim — X: ${Math.round(xCutMm)} mm → ${p.name} (${p.w}×${p.h})`,
+        piecesToReveal: [p]
       });
     });
   });
+
+  if(!ops.length){ notify('Bu plakada kesim adımı bulunamadı','red'); return; }
+
+  let stepIdx = 0;
+  let stepStart = performance.now();
+  const STEP_DUR = 540;
+  const revealed = new Set();
+  _simActiveState = { bi, drawFullBoard, setSimOverlay };
+  if(btnEl) btnEl.textContent = '⏹ Durdur';
+
+  function frame(now){
+    if(!_simActiveState || _simActiveState.bi !== bi) return;
+    if(stepIdx >= ops.length){
+      setSimOverlay(null);
+      drawFullBoard(1);
+      if(statusEl) statusEl.textContent = `✓ Simülasyon tamamlandı (${ops.length}/${ops.length} kesim)`;
+      if(btnEl) btnEl.textContent = '▶ Tekrar Oynat';
+      _simActiveState = null;
+      return;
+    }
+    const op = ops[stepIdx];
+    const t = Math.min(1, (now - stepStart) / STEP_DUR);
+    if(statusEl){
+      statusEl.textContent = `[${stepIdx+1}/${ops.length}] ${op.label}`;
+    }
+    setSimOverlay({ op, revealed, t });
+    if(t >= 1){
+      op.piecesToReveal.forEach(p => revealed.add(p));
+      stepIdx++;
+      stepStart = now;
+    }
+    _simTimer = requestAnimationFrame(frame);
+  }
+
+  _simTimer = requestAnimationFrame(frame);
+}
+
+
+// ── External DXF Importer (.dxf -> Kesim Parçaları) ─────────────────────────
+function expandBulgeArc(p1, p2, bulge, steps){
+  const dx = p2.x - p1.x;
+  const dy = p2.y - p1.y;
+  const chord = Math.hypot(dx, dy);
+  if(chord < 1e-6 || !bulge || Math.abs(bulge) < 1e-6) return [p2];
+  const sweep = 4 * Math.atan(bulge); // signed sweep angle
+  const absSweep = Math.abs(sweep);
+  const sinHalf = Math.sin(absSweep / 2);
+  if(Math.abs(sinHalf) < 1e-6) return [p2];
+  const radius = chord / (2 * sinHalf);
+  const cosHalf = Math.cos(absSweep / 2);
+  const h = radius * cosHalf; // distance from chord midpoint to arc center
+  const mx = (p1.x + p2.x) / 2;
+  const my = (p1.y + p2.y) / 2;
+  // Unit normal perpendicular to chord (left-hand normal)
+  const nx = -dy / chord;
+  const ny = dx / chord;
+  const sign = bulge > 0 ? 1 : -1;
+  const cx = mx + sign * h * nx;
+  const cy = my + sign * h * ny;
+  const startAng = Math.atan2(p1.y - cy, p1.x - cx);
+  const nSteps = Math.max(12, steps || Math.round((absSweep / (Math.PI * 2)) * 48));
+  const out = [];
+  for(let k = 1; k <= nSteps; k++){
+    const a = startAng + sweep * (k / nSteps);
+    out.push({ x: cx + radius * Math.cos(a), y: cy + radius * Math.sin(a) });
+  }
+  out[out.length - 1] = { x: p2.x, y: p2.y };
+  return out;
+}
+
+function expandBulgeArc(p1, p2, bulge, steps){
+  const dx = p2.x - p1.x;
+  const dy = p2.y - p1.y;
+  const chord = Math.hypot(dx, dy);
+  if(chord < 1e-6 || !bulge || Math.abs(bulge) < 1e-6) return [{ x: p2.x, y: p2.y, breakMove: false }];
+  const sweep = 4 * Math.atan(bulge);
+  const absSweep = Math.abs(sweep);
+  const sinHalf = Math.sin(absSweep / 2);
+  if(Math.abs(sinHalf) < 1e-6) return [{ x: p2.x, y: p2.y, breakMove: false }];
+  const radius = chord / (2 * sinHalf);
+  const cosHalf = Math.cos(absSweep / 2);
+  const h = radius * cosHalf;
+  const mx = (p1.x + p2.x) / 2;
+  const my = (p1.y + p2.y) / 2;
+  const nx = -dy / chord;
+  const ny = dx / chord;
+  const sign = bulge > 0 ? 1 : -1;
+  const cx = mx + sign * h * nx;
+  const cy = my + sign * h * ny;
+  const startAng = Math.atan2(p1.y - cy, p1.x - cx);
+  const nSteps = Math.max(18, steps || Math.round((absSweep / (Math.PI * 2)) * 64));
+  const out = [];
+  for(let k = 1; k <= nSteps; k++){
+    const a = startAng + sweep * (k / nSteps);
+    out.push({ x: cx + radius * Math.cos(a), y: cy + radius * Math.sin(a), breakMove: false });
+  }
+  out[out.length - 1] = { x: p2.x, y: p2.y, breakMove: false };
+  return out;
+}
+
+function parseDxfBoundingBoxes(dxfText){
+  const clean = dxfText.replace(/^\uFEFF/, '').replace(/\u0000/g, '');
+  const lines = clean.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
+  let i = 0;
+
+  function readPair(){
+    if(i + 1 >= lines.length) return null;
+    const code = lines[i].trim();
+    const valLine = lines[i+1].trim();
+    i += 2;
+    return { code, val: valLine };
+  }
+
+  function peekCode(){
+    return (i < lines.length) ? lines[i].trim() : null;
+  }
+
+  function parseEntity(etype){
+    let layer = '0';
+    const pts = [];
+    const polyVerts = [];
+    let polyClosed = false;
+    let cx = null, cy = null, fx = null, fy = null, x2 = null, y2 = null, rad = null;
+    const splineFitPts = [];
+    let arcStartDeg = 0, arcEndDeg = 360;
+    let blockName = '', insX = 0, insY = 0, scaleX = 1, scaleY = 1, rotDeg = 0;
+
+    while(i + 1 < lines.length){
+      if(peekCode() === '0') break;
+      const p = readPair();
+      if(!p) break;
+      const c = p.code, v = p.val;
+      if(c === '8') layer = v || '0';
+      if(c === '2') blockName = v;
+
+      if(etype === 'LWPOLYLINE'){
+        if(c === '70') polyClosed = ((parseInt(v, 10) || 0) & 1) === 1;
+        if(c === '10'){
+          const vx = parseFloat(v);
+          if(!isNaN(vx)) polyVerts.push({ x: vx, y: 0, bulge: 0 });
+        } else if(c === '20'){
+          const vy = parseFloat(v);
+          if(!isNaN(vy) && polyVerts.length) polyVerts[polyVerts.length - 1].y = vy;
+        } else if(c === '42'){
+          const b = parseFloat(v);
+          if(!isNaN(b) && polyVerts.length) polyVerts[polyVerts.length - 1].bulge = b;
+        }
+      } else if(etype === 'SPLINE'){
+        if(c === '10') cx = parseFloat(v);
+        if(c === '20'){
+          cy = parseFloat(v);
+          if(!isNaN(cx) && !isNaN(cy)) pts.push({ x: cx, y: cy, breakMove: false });
+        }
+        if(c === '11') fx = parseFloat(v);
+        if(c === '21'){
+          fy = parseFloat(v);
+          if(!isNaN(fx) && !isNaN(fy)) splineFitPts.push({ x: fx, y: fy, breakMove: false });
+        }
+      } else if(etype === 'LINE'){
+        if(c === '10') cx = parseFloat(v);
+        if(c === '20') cy = parseFloat(v);
+        if(c === '11') x2 = parseFloat(v);
+        if(c === '21') y2 = parseFloat(v);
+      } else if(etype === 'CIRCLE' || etype === 'ARC'){
+        if(c === '10') cx = parseFloat(v);
+        if(c === '20') cy = parseFloat(v);
+        if(c === '40') rad = parseFloat(v);
+        if(c === '50') arcStartDeg = parseFloat(v) || 0;
+        if(c === '51') arcEndDeg = parseFloat(v) || 360;
+      } else if(etype === 'ELLIPSE'){
+        if(c === '10') cx = parseFloat(v);
+        if(c === '20') cy = parseFloat(v);
+        if(c === '11') x2 = parseFloat(v);
+        if(c === '21') y2 = parseFloat(v);
+        if(c === '40') rad = parseFloat(v);
+      } else if(etype === 'INSERT'){
+        if(c === '10') insX = parseFloat(v) || 0;
+        if(c === '20') insY = parseFloat(v) || 0;
+        if(c === '41') scaleX = parseFloat(v) || 1;
+        if(c === '42') scaleY = parseFloat(v) || 1;
+        if(c === '50') rotDeg = parseFloat(v) || 0;
+      }
+    }
+
+    if(etype === 'LWPOLYLINE' && polyVerts.length >= 2){
+      const count = polyVerts.length;
+      const segCount = polyClosed ? count : count - 1;
+      pts.push({ x: polyVerts[0].x, y: polyVerts[0].y, breakMove: true });
+      for(let k = 0; k < segCount; k++){
+        const v1 = polyVerts[k];
+        const v2 = polyVerts[(k + 1) % count];
+        if(v1.bulge && Math.abs(v1.bulge) > 1e-6){
+          expandBulgeArc(v1, v2, v1.bulge, 28).forEach(ap => pts.push(ap));
+        } else {
+          pts.push({ x: v2.x, y: v2.y, breakMove: false });
+        }
+      }
+    }
+
+    if(etype === 'POLYLINE'){
+      const classicVerts = [];
+      while(i + 1 < lines.length){
+        const nextP = readPair();
+        if(!nextP) break;
+        if(nextP.code === '0'){
+          const sub = nextP.val.toUpperCase();
+          if(sub === 'SEQEND'){
+            while(i + 1 < lines.length && peekCode() !== '0') readPair();
+            break;
+          }
+          if(sub === 'VERTEX'){
+            let vx = null, vy = null, vb = 0;
+            while(i + 1 < lines.length && peekCode() !== '0'){
+              const vp = readPair();
+              if(!vp) break;
+              if(vp.code === '10') vx = parseFloat(vp.val);
+              if(vp.code === '20') vy = parseFloat(vp.val);
+              if(vp.code === '42') vb = parseFloat(vp.val) || 0;
+            }
+            if(vx !== null && vy !== null && !isNaN(vx) && !isNaN(vy)){
+              classicVerts.push({ x: vx, y: vy, bulge: vb });
+            }
+          } else {
+            i -= 2;
+            break;
+          }
+        }
+      }
+      if(classicVerts.length >= 2){
+        pts.push({ x: classicVerts[0].x, y: classicVerts[0].y, breakMove: true });
+        for(let k = 0; k < classicVerts.length - 1; k++){
+          const v1 = classicVerts[k], v2 = classicVerts[k + 1];
+          if(v1.bulge && Math.abs(v1.bulge) > 1e-6){
+            expandBulgeArc(v1, v2, v1.bulge, 28).forEach(ap => pts.push(ap));
+          } else {
+            pts.push({ x: v2.x, y: v2.y, breakMove: false });
+          }
+        }
+      }
+    }
+
+    if(etype === 'LINE' && cx !== null && cy !== null && x2 !== null && y2 !== null && !isNaN(cx) && !isNaN(cy) && !isNaN(x2) && !isNaN(y2)){
+      pts.push({ x: cx, y: cy, breakMove: true }, { x: x2, y: y2, breakMove: false });
+    } else if(etype === 'CIRCLE' && cx !== null && cy !== null && rad !== null && !isNaN(rad) && rad > 0){
+      const segs = 80;
+      for(let k = 0; k <= segs; k++){
+        const a = (k / segs) * Math.PI * 2;
+        pts.push({ x: cx + Math.cos(a) * rad, y: cy + Math.sin(a) * rad, breakMove: k === 0 });
+      }
+    } else if(etype === 'ARC' && cx !== null && cy !== null && rad !== null && !isNaN(rad) && rad > 0){
+      let a1 = arcStartDeg * Math.PI / 180;
+      let a2 = arcEndDeg * Math.PI / 180;
+      if(a2 <= a1) a2 += Math.PI * 2;
+      const segs = 80;
+      for(let k = 0; k <= segs; k++){
+        const a = a1 + (k / segs) * (a2 - a1);
+        pts.push({ x: cx + Math.cos(a) * rad, y: cy + Math.sin(a) * rad, breakMove: k === 0 });
+      }
+    } else if(etype === 'ELLIPSE' && cx !== null && cy !== null && x2 !== null && y2 !== null){
+      const majorR = Math.hypot(x2, y2);
+      const minorR = majorR * (rad || 1);
+      const rMax = Math.max(majorR, minorR);
+      if(rMax > 0) pts.push({ x: cx - rMax, y: cy - rMax, breakMove: true }, { x: cx + rMax, y: cy + rMax, breakMove: false });
+    }
+
+    if(etype === 'SPLINE' && splineFitPts.length >= 2){
+      pts.length = 0;
+      splineFitPts.forEach((fp, fIdx) => pts.push({ x: fp.x, y: fp.y, breakMove: fIdx === 0 }));
+    }
+    if(etype === 'SPLINE' && pts.length >= 3){
+      const smoothPts = [{ x: pts[0].x, y: pts[0].y, breakMove: true }];
+      const ctrl = pts.map(q => ({ x: q.x, y: q.y }));
+      for(let sIdx = 0; sIdx < ctrl.length - 1; sIdx++){
+        const p0 = ctrl[Math.max(0, sIdx - 1)];
+        const p1 = ctrl[sIdx];
+        const p2 = ctrl[sIdx + 1];
+        const p3 = ctrl[Math.min(ctrl.length - 1, sIdx + 2)];
+        const subSteps = 16;
+        for(let step = 1; step <= subSteps; step++){
+          const t = step / subSteps;
+          const t2 = t * t, t3 = t2 * t;
+          const sx = 0.5 * ((2 * p1.x) + (-p0.x + p2.x) * t + (2*p0.x - 5*p1.x + 4*p2.x - p3.x) * t2 + (-p0.x + 3*p1.x - 3*p2.x + p3.x) * t3);
+          const sy = 0.5 * ((2 * p1.y) + (-p0.y + p2.y) * t + (2*p0.y - 5*p1.y + 4*p2.y - p3.y) * t2 + (-p0.y + 3*p1.y - 3*p2.y + p3.y) * t3);
+          smoothPts.push({ x: sx, y: sy, breakMove: false });
+        }
+      }
+      pts.length = 0;
+      smoothPts.forEach(sp => pts.push(sp));
+    }
+
+    return { etype, layer, pts, blockName, insX, insY, scaleX, scaleY, rotDeg };
+  }
+
+  const blocks = {};
+  const rawEntities = [];
+  let section = '';
+
+  while(i + 1 < lines.length){
+    const p = readPair();
+    if(!p) break;
+    if(p.code === '0' && p.val.toUpperCase() === 'SECTION'){
+      const sec = readPair();
+      section = (sec && sec.code === '2') ? sec.val.toUpperCase() : '';
+      continue;
+    }
+    if(p.code === '0' && p.val.toUpperCase() === 'ENDSEC'){
+      section = '';
+      continue;
+    }
+
+    if(section === 'BLOCKS' && p.code === '0' && p.val.toUpperCase() === 'BLOCK'){
+      let bName = '';
+      while(i + 1 < lines.length && peekCode() !== '0'){
+        const bp = readPair();
+        if(bp && bp.code === '2') bName = bp.val;
+      }
+      const bEnts = [];
+      while(i + 1 < lines.length){
+        const ep = readPair();
+        if(!ep) break;
+        if(ep.code === '0'){
+          const t = ep.val.toUpperCase();
+          if(t === 'ENDBLK'){
+            while(i + 1 < lines.length && peekCode() !== '0') readPair();
+            break;
+          }
+          bEnts.push(parseEntity(t));
+        }
+      }
+      if(bName) blocks[bName] = bEnts;
+      continue;
+    }
+
+    if((section === 'ENTITIES' || section === '') && p.code === '0'){
+      const t = p.val.toUpperCase();
+      if(['LWPOLYLINE','POLYLINE','LINE','CIRCLE','ARC','ELLIPSE','SPLINE','INSERT'].includes(t)){
+        rawEntities.push(parseEntity(t));
+      }
+    }
+  }
+
+  const expanded = [];
+  rawEntities.forEach(ent => {
+    if(ent.etype === 'INSERT' && ent.blockName && blocks[ent.blockName]){
+      const rad = (ent.rotDeg || 0) * Math.PI / 180;
+      const cosA = Math.cos(rad), sinA = Math.sin(rad);
+      blocks[ent.blockName].forEach(be => {
+        if(!be.pts.length) return;
+        const tPts = be.pts.map((pt, idx) => {
+          const sx = pt.x * ent.scaleX;
+          const sy = pt.y * ent.scaleY;
+          return {
+            x: ent.insX + (sx * cosA - sy * sinA),
+            y: ent.insY + (sx * sinA + sy * cosA),
+            breakMove: idx === 0 || !!pt.breakMove
+          };
+        });
+        expanded.push({
+          etype: be.etype,
+          layer: (ent.layer && ent.layer !== '0') ? ent.layer : (be.layer || ent.blockName),
+          pts: tPts
+        });
+      });
+    } else if(ent.pts.length){
+      expanded.push(ent);
+    }
+  });
+
+  // Build overall combined bounding-box part if multiple entities exist
+  const allPts = [];
+  expanded.forEach(ent => ent.pts.forEach(pt => allPts.push(pt)));
+
+  const boxes = [];
+  const looseSegments = [];
+
+  expanded.forEach(ent => {
+    if(ent.etype === 'LINE' && ent.pts.length === 2){
+      looseSegments.push({ layer: ent.layer, p1: ent.pts[0], p2: ent.pts[1] });
+      return;
+    }
+    if(ent.pts.length >= 2){
+      const xs = ent.pts.map(pt => pt.x);
+      const ys = ent.pts.map(pt => pt.y);
+      const wRaw = Math.max(...xs) - Math.min(...xs);
+      const hRaw = Math.max(...ys) - Math.min(...ys);
+      if(wRaw > 0.01 && hRaw > 0.01){
+        const minX = Math.min(...xs), minY = Math.min(...ys);
+        const contourPts = ent.pts.map((pt, pIdx) => ({
+          nx: (pt.x - minX) / wRaw,
+          ny: (pt.y - minY) / hRaw,
+          breakMove: pIdx === 0 || !!pt.breakMove
+        }));
+        boxes.push({
+          selected: false,
+          layer: ent.layer || 'DXF',
+          name: `${ent.layer || 'DXF'} (${boxes.length + 1})`,
+          wRaw,
+          hRaw,
+          w: Math.round(wRaw * 10) / 10,
+          h: Math.round(hRaw * 10) / 10,
+          qty: 1,
+          contourPts
+        });
+      }
+    }
+  });
+
+  if(looseSegments.length){
+    const visited = new Array(looseSegments.length).fill(false);
+    const TOL = 0.75;
+    function dist(a, b){ return Math.hypot(a.x - b.x, a.y - b.y); }
+
+    for(let idx = 0; idx < looseSegments.length; idx++){
+      if(visited[idx]) continue;
+      visited[idx] = true;
+      const queue = [looseSegments[idx]];
+      const compSegs = [looseSegments[idx]];
+      const compPts = [looseSegments[idx].p1, looseSegments[idx].p2];
+      const compLayer = looseSegments[idx].layer || 'DXF';
+
+      while(queue.length){
+        const cur = queue.shift();
+        for(let j = 0; j < looseSegments.length; j++){
+          if(visited[j]) continue;
+          const cand = looseSegments[j];
+          if(
+            dist(cur.p1, cand.p1) <= TOL || dist(cur.p1, cand.p2) <= TOL ||
+            dist(cur.p2, cand.p1) <= TOL || dist(cur.p2, cand.p2) <= TOL
+          ){
+            visited[j] = true;
+            queue.push(cand);
+            compSegs.push(cand);
+            compPts.push(cand.p1, cand.p2);
+          }
+        }
+      }
+
+      const xs = compPts.map(pt => pt.x);
+      const ys = compPts.map(pt => pt.y);
+      const wRaw = Math.max(...xs) - Math.min(...xs);
+      const hRaw = Math.max(...ys) - Math.min(...ys);
+      if(wRaw > 0.01 && hRaw > 0.01){
+        const orderedPts = [
+          { x: compSegs[0].p1.x, y: compSegs[0].p1.y, breakMove: true },
+          { x: compSegs[0].p2.x, y: compSegs[0].p2.y, breakMove: false }
+        ];
+        const segs = compSegs.slice(1);
+        while(segs.length){
+          const tail = orderedPts[orderedPts.length - 1];
+          let foundIdx = -1, rev = false;
+          for(let si = 0; si < segs.length; si++){
+            if(dist(tail, segs[si].p1) <= TOL){ foundIdx = si; rev = false; break; }
+            if(dist(tail, segs[si].p2) <= TOL){ foundIdx = si; rev = true; break; }
+          }
+          if(foundIdx >= 0){
+            const sObj = segs.splice(foundIdx, 1)[0];
+            orderedPts.push({ x: rev ? sObj.p1.x : sObj.p2.x, y: rev ? sObj.p1.y : sObj.p2.y, breakMove: false });
+          } else {
+            const sObj = segs.shift();
+            orderedPts.push({ x: sObj.p1.x, y: sObj.p1.y, breakMove: true });
+            orderedPts.push({ x: sObj.p2.x, y: sObj.p2.y, breakMove: false });
+          }
+        }
+        const minX = Math.min(...xs), minY = Math.min(...ys);
+        const contourPts = orderedPts.map(pt => ({
+          nx: (pt.x - minX) / wRaw,
+          ny: (pt.y - minY) / hRaw,
+          breakMove: !!pt.breakMove
+        }));
+        boxes.push({
+          selected: false,
+          layer: compLayer,
+          name: `${compLayer} (${boxes.length + 1})`,
+          wRaw,
+          hRaw,
+          w: Math.round(wRaw * 10) / 10,
+          h: Math.round(hRaw * 10) / 10,
+          qty: 1,
+          contourPts
+        });
+      }
+    }
+  }
+
+  // If multiple entities/segments exist, prepend a combined full-drawing contour so the whole shape stays intact
+  if(allPts.length >= 2 && expanded.length > 1){
+    const xsAll = allPts.map(pt => pt.x);
+    const ysAll = allPts.map(pt => pt.y);
+    const wAll = Math.max(...xsAll) - Math.min(...xsAll);
+    const hAll = Math.max(...ysAll) - Math.min(...ysAll);
+    if(wAll > 0.01 && hAll > 0.01){
+      const minXAll = Math.min(...xsAll), minYAll = Math.min(...ysAll);
+      const mergedPts = [];
+      expanded.forEach(ent => {
+        ent.pts.forEach((pt, idx) => {
+          mergedPts.push({
+            nx: (pt.x - minXAll) / wAll,
+            ny: (pt.y - minYAll) / hAll,
+            breakMove: idx === 0 || !!pt.breakMove
+          });
+        });
+      });
+      boxes.unshift({
+        selected: true,
+        layer: 'BİRLEŞİK',
+        name: 'Tam DXF Şekli',
+        wRaw: wAll,
+        hRaw: hAll,
+        w: Math.round(wAll * 10) / 10,
+        h: Math.round(hAll * 10) / 10,
+        qty: 1,
+        contourPts: mergedPts
+      });
+    } else if(boxes.length){
+      boxes[0].selected = true;
+    }
+  } else if(boxes.length){
+    boxes[0].selected = true;
+  }
+
+  return boxes;
+}
+
+function handleDxfUpload(input){
+  const file = input.files && input.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const raw = String(e.target.result || '');
+    const detected = parseDxfBoundingBoxes(raw);
+    input.value = '';
+    if(!detected.length){
+      notify('DXF içinde geometri bulunamadı (ASCII R12/2018 DXF olduğundan emin olun)','red');
+      return;
+    }
+    openDxfImportModal(file.name, detected);
+  };
+  reader.readAsText(file);
+}
+
+function updateDxfScale(mult){
+  const m = parseFloat(mult) || 1;
+  const list = window.__pendingDxfBoxes || [];
+  list.forEach((b, idx) => {
+    b.w = Math.round(b.wRaw * m * 10) / 10;
+    b.h = Math.round(b.hRaw * m * 10) / 10;
+    const dimEl = document.getElementById('dxf-dim-' + idx);
+    if(dimEl) dimEl.textContent = `${b.w}×${b.h} mm`;
+  });
+}
+
+function openDxfImportModal(fileName, boxes){
+  window.__pendingDxfBoxes = boxes;
+  const activeMat = getActiveMaterial();
+  const maxDim = Math.max(...boxes.map(b => Math.max(b.wRaw, b.hRaw)));
+  const defaultMult = maxDim < 10 ? 1000 : (maxDim < 120 ? 10 : 1);
+  if(defaultMult !== 1){
+    boxes.forEach(b => {
+      b.w = Math.round(b.wRaw * defaultMult * 10) / 10;
+      b.h = Math.round(b.hRaw * defaultMult * 10) / 10;
+    });
+  }
+
+  const modal = document.createElement('div');
+  modal.className = 'modal-bg';
+  modal.id = 'dxf-modal';
+  modal.innerHTML = `<div class="modal" style="width:540px;max-height:82vh;overflow-y:auto">
+    <button class="close" onclick="document.getElementById('dxf-modal').remove()">×</button>
+    <h3 style="margin-bottom:4px">📥 DXF Kesim Datası İçe Aktar</h3>
+    <div style="font-size:11px;color:var(--text3);margin-bottom:12px">Dosya: <strong>${fileName}</strong> · ${boxes.length} kontur/parça algılandı</div>
+    <div class="fg" style="margin-bottom:12px">
+      <div class="field">
+        <label>Hedef Malzeme / Renk Grubu</label>
+        <select id="dxf-target-mat">
+          ${materials.map(m => `<option value="${m.id}" ${m.id === activeMat.id ? 'selected' : ''}>${m.name} (${m.w}×${m.h})</option>`).join('')}
+        </select>
+      </div>
+      <div class="field">
+        <label>DXF Çizim Birimi / Ölçek</label>
+        <select id="dxf-unit-scale" onchange="updateDxfScale(this.value)">
+          <option value="1" ${defaultMult===1?'selected':''}>Milimetre (mm × 1)</option>
+          <option value="10" ${defaultMult===10?'selected':''}>Santimetre (cm × 10)</option>
+          <option value="1000" ${defaultMult===1000?'selected':''}>Metre (m × 1000)</option>
+        </select>
+      </div>
+    </div>
+    <div style="max-height:280px;overflow-y:auto;border:1px solid var(--border);border-radius:var(--r);padding:8px;background:var(--bg3);margin-bottom:14px">
+      ${boxes.map((b, idx) => `<div style="display:flex;align-items:center;gap:8px;padding:6px 4px;border-bottom:1px solid var(--border);font-size:11.5px;${idx===0 && boxes.length>1?'background:var(--blue-bg);border-radius:6px;padding:6px':''}">
+        <input type="checkbox" ${b.selected?'checked':''} onchange="window.__pendingDxfBoxes[${idx}].selected=this.checked;renderDxfModalPreview()">
+        <input type="text" value="${b.name}" oninput="window.__pendingDxfBoxes[${idx}].name=this.value" style="flex:1;padding:4px 7px;font-size:11px;font-weight:${idx===0 && boxes.length>1?'700':'500'}">
+        <span id="dxf-dim-${idx}" style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:11px;min-width:96px;text-align:right">${b.w}×${b.h} mm</span>
+        <span style="font-size:10px;color:var(--text3)">Adet:</span>
+        <input type="number" value="${b.qty}" min="1" oninput="window.__pendingDxfBoxes[${idx}].qty=Math.max(1,+this.value)" style="width:54px;padding:4px 6px;font-size:11px;text-align:center">
+      </div>`).join('')}
+    </div>
+    <div style="margin-bottom:12px">
+      <div style="font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;margin-bottom:4px">Seçili Kontur Önizlemesi</div>
+      <canvas id="dxf-preview-canvas" width="490" height="130" style="width:100%;height:130px;background:#0F172A;border:1px solid var(--border2);border-radius:8px;display:block"></canvas>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-blue" style="flex:1;justify-content:center" onclick="confirmDxfImport()">✓ Kesim Listesine Ekle</button>
+      <button class="btn" onclick="document.getElementById('dxf-modal').remove()">İptal</button>
+    </div>
+  </div>`;
+  const mc = $('modal-container');
+  if(mc) mc.appendChild(modal);
+  setTimeout(renderDxfModalPreview, 30);
+}
+
+function renderDxfModalPreview(){
+  const cvs = document.getElementById('dxf-preview-canvas');
+  const list = window.__pendingDxfBoxes || [];
+  if(!cvs) return;
+  const ctx = cvs.getContext('2d');
+  const cw = cvs.width, ch = cvs.height;
+  ctx.clearRect(0, 0, cw, ch);
+  ctx.fillStyle = '#0F172A';
+  ctx.fillRect(0, 0, cw, ch);
+  const selected = list.filter(b => b.selected && Array.isArray(b.contourPts) && b.contourPts.length >= 2);
+  if(!selected.length){
+    ctx.fillStyle = '#94A3B8';
+    ctx.font = '600 12px Inter, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Önizleme için en az bir kontur seçin', cw/2, ch/2);
+    return;
+  }
+  const pad = 12;
+  const drawW = cw - pad*2, drawH = ch - pad*2;
+  selected.forEach(b => {
+    const aspect = (b.h > 0 && b.w > 0) ? (b.w / b.h) : 2;
+    let rw = drawW, rh = drawW / Math.max(0.2, aspect);
+    if(rh > drawH){ rh = drawH; rw = drawH * aspect; }
+    const ox = (cw - rw) / 2, oy = (ch - rh) / 2;
+    ctx.strokeStyle = 'rgba(245,158,11,0.35)';
+    ctx.strokeRect(ox, oy, rw, rh);
+    ctx.beginPath();
+    b.contourPts.forEach((pt, idx) => {
+      const px = ox + pt.nx * rw;
+      const py = oy + (1 - pt.ny) * rh;
+      if(idx === 0 || pt.breakMove) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    });
+    ctx.strokeStyle = '#F59E0B';
+    ctx.lineWidth = 2;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    ctx.stroke();
+  });
+}
+
+
+function confirmDxfImport(){
+  const list = window.__pendingDxfBoxes || [];
+  const chosen = list.filter(x => x.selected && x.w > 0 && x.h > 0);
+  if(!chosen.length){ notify('En az bir parça seçin','red'); return; }
+  snapshot('DXF parçaları eklendi');
+  const matId = $('dxf-target-mat')?.value || getActiveMaterial().id;
+  const mat = getMaterialById(matId);
+  let addedQty = 0;
+
+  chosen.forEach((b, idx) => {
+    pieces.push({
+      name: (b.name || '').trim() || ('DXF Parça ' + (idx + 1)),
+      w: Math.round(b.w),
+      h: Math.round(b.h),
+      qty: Math.max(1, b.qty || 1),
+      id: Date.now() + idx + Math.floor(Math.random()*99),
+      ci: (pieces.length + idx) % 10,
+      matId: mat.id,
+      contourPts: b.contourPts || null
+    });
+    addedQty += Math.max(1, b.qty || 1);
+  });
+
+  const m = $('dxf-modal'); if(m) m.remove();
+  window.__pendingDxfBoxes = null;
+  renderMaterialList();
+  window.renderPieceList();
+  const ob = $('opt-btn'); if(ob) ob.disabled = false;
+  const cb = $('clear-btn'); if(cb) cb.style.display = '';
+  if(boards.length) liveReoptimize();
+  notify(`📥 DXF'den ${addedQty} parça "${mat.name}" grubuna eklendi`);
 }
 
 // Re-scale board canvases automatically when window resizes
@@ -2661,13 +4054,14 @@ function renderList(){
 // ── time ───────────────────────────────────────────────────────────────────
 function renderTime(BW,BH,KERF){
   const speed=val('cut-speed',6000), setup=val('setup-time',0.5);
-  const avgLen=(BW+BH)/2;
   let rows='', cumMin=0;
   boards.forEach((b,bi)=>{
+    const avgLen=((b.bw||BW)+(b.bh||BH))/2;
     const cuts=b.placed.length*2;
     const bMin=cuts*(avgLen/speed+setup);
     cumMin+=bMin;
-    rows+=`<div class="tl-item"><div class="tl-dot"></div><div class="tl-label">Plaka #${bi+1} — ${cuts} kesim</div><div class="tl-time">${Math.round(bMin)} dk</div></div>`;
+    const mTag = b.matName ? ` <span style="color:var(--text3);font-size:11px">(${b.matName})</span>` : '';
+    rows+=`<div class="tl-item"><div class="tl-dot" style="background:${b.matColor||'var(--blue)'}"></div><div class="tl-label">Plaka #${bi+1}${mTag} — ${cuts} kesim</div><div class="tl-time">${Math.round(bMin)} dk</div></div>`;
   });
   const s=getStats(BW,BH,KERF);
   setHTML('view-sure',`<div class="board-card">
@@ -2686,18 +4080,18 @@ function renderCNC(BW,BH,KERF){
   const trim=val('trim-margin',0);
   const pname=sval('project-name','Proje');
   const gSteps=buildGuillotineSteps(BW,BH,KERF);
-  let gcode=`; === AHŞAP KESİM DOSYASI (GIYOTIN / CNC) ===\n; Proje: ${pname}\n; Tarih: ${new Date().toLocaleDateString('tr-TR')}\n; Plaka: ${BW}x${BH} mm  Kerf: ${KERF} mm  Trim: ${trim} mm\n;\nG21 ; Birim: mm\nG90 ; Mutlak koordinat\nG28 ; Ev pozisyonu\nF${speed} ; Kesim hızı\nM3 S12000 ; Spindle başlat\n\n`;
+  let gcode=`; === AHŞAP KESİM DOSYASI (GIYOTIN / CNC) ===\n; Proje: ${pname}\n; Tarih: ${new Date().toLocaleDateString('tr-TR')}\n; Kerf: ${KERF} mm  Trim: ${trim} mm\n;\nG21 ; Birim: mm\nG90 ; Mutlak koordinat\nG28 ; Ev pozisyonu\nF${speed} ; Kesim hızı\nM3 S12000 ; Spindle başlat\n\n`;
   boards.forEach((b,bi)=>{
-    gcode+=`; --- PLAKA #${bi+1} ---\n`;
+    gcode+=`; --- PLAKA #${bi+1} [${b.matName||'Standart'} - ${b.bw||BW}x${b.bh||BH}mm] ---\n`;
     b.placed.forEach(p=>{
       gcode+=`; ${p.name} (${p.w}x${p.h}mm)\nG0 X${p.x} Y${p.y}\nG1 X${p.x+p.w} Y${p.y}\nG1 X${p.x+p.w} Y${p.y+p.h}\nG1 X${p.x} Y${p.y+p.h}\nG1 X${p.x} Y${p.y}\nG0 Z5\n\n`;
     });
   });
   gcode+=`M5 ; Spindle durdur\nM30 ; Program sonu`;
 
-  let csv='Parça,En (mm),Boy (mm),Plaka,X,Y,Döndü\n';
+  let csv='Malzeme,Parça,En (mm),Boy (mm),Plaka,X,Y,Döndü\n';
   boards.forEach((b,bi)=>b.placed.forEach(p=>{
-    csv+=`${p.name},${p.w},${p.h},${bi+1},${p.x},${p.y},${p.rot?'Evet':'Hayır'}\n`;
+    csv+=`"${b.matName||'Standart'}",${p.name},${p.w},${p.h},${bi+1},${p.x},${p.y},${p.rot?'Evet':'Hayır'}\n`;
   }));
 
   const lines=gcode.split('\n');
@@ -2906,12 +4300,31 @@ function renderExtraCosts(){
 }
 
 function getFullCostBreakdown(){
-  const boardPrice=val('board-price',850);
-  const laborPrice=val('labor-price',300);
-  const ebPrice   =val('eb-price',8);
-  const ebData    =getEbData();
-  const s         =getStats();
-  const boardCost =boards.length*boardPrice;
+  const fallbackPrice = val('board-price',850);
+  const laborPrice = val('labor-price',300);
+  const ebPrice    = val('eb-price',8);
+  const ebData     = getEbData();
+  const s          = getStats();
+
+  const matBreakdown = [];
+  let boardCost = 0;
+  materials.forEach(mat => {
+    const count = boards.filter(b => b.matId === mat.id).length;
+    if(count > 0){
+      const unitP = (mat.price !== undefined) ? mat.price : fallbackPrice;
+      const lineTotal = count * unitP;
+      boardCost += lineTotal;
+      matBreakdown.push({ id: mat.id, name: mat.name, color: mat.colorHex, count, unitPrice: unitP, total: lineTotal });
+    }
+  });
+  const accounted = matBreakdown.reduce((sum, x) => sum + x.count, 0);
+  if(boards.length > accounted){
+    const rem = boards.length - accounted;
+    const lineTotal = rem * fallbackPrice;
+    boardCost += lineTotal;
+    matBreakdown.push({ id: 'default', name: 'Standart Plaka', color: '#D97706', count: rem, unitPrice: fallbackPrice, total: lineTotal });
+  }
+
   const laborCost =(s.cutMin/60)*laborPrice;
   const ebCost    =ebData.totalMeters*ebPrice;
   const extraTotal=extraCosts.reduce((s,c)=>s+c.amount,0);
@@ -2927,12 +4340,10 @@ function getFullCostBreakdown(){
 
   let vatAmount, grandTotal, netBeforeVat;
   if(vatMode==='dahil'){
-    // Prices already include VAT — extract it
     netBeforeVat = afterMargin / (1 + vatPct/100);
     vatAmount = afterMargin - netBeforeVat;
     grandTotal = afterMargin;
   } else {
-    // VAT added on top
     netBeforeVat = afterMargin;
     vatAmount = afterMargin * (vatPct/100);
     grandTotal = afterMargin + vatAmount;
@@ -2940,7 +4351,7 @@ function getFullCostBreakdown(){
 
   return {boardCost,laborCost,ebCost,extraTotal,subtotal,discountPct,marginPct,
     afterDiscount,afterMargin,vatPct,vatMode,vatAmount,netBeforeVat,grandTotal,
-    boardsCount:boards.length,boardPrice,cutMin:s.cutMin,ebMeters:ebData.totalMeters};
+    boardsCount:boards.length,boardPrice:fallbackPrice,matBreakdown,cutMin:s.cutMin,ebMeters:ebData.totalMeters};
 }
 
 function renderCostBreakdown(){
@@ -2951,8 +4362,12 @@ function renderCostBreakdown(){
   const b = getFullCostBreakdown();
   const fmt=n=>n.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
 
+  const matRows = b.matBreakdown.map(m =>
+    `<div class="cost-row"><span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:2px;background:${m.color};display:inline-block"></span>${m.name} (${m.count} × ${m.unitPrice.toLocaleString('tr-TR')}₺)</span><span>${m.total.toLocaleString('tr-TR')} ₺</span></div>`
+  ).join('');
+
   let rows = `
-    <div class="cost-row"><span>Plaka (${b.boardsCount} × ${b.boardPrice.toLocaleString('tr-TR')}₺)</span><span>${b.boardCost.toLocaleString('tr-TR')} ₺</span></div>
+    ${matRows}
     <div class="cost-row"><span>İşçilik (${Math.round(b.cutMin)} dk)</span><span>${b.laborCost.toFixed(0)} ₺</span></div>
     <div class="cost-row"><span>Kenar bant (${b.ebMeters.toFixed(2)} m)</span><span>${b.ebCost.toFixed(0)} ₺</span></div>
     ${extraCosts.map(c=>`<div class="cost-row"><span>${c.label}</span><span>${c.amount.toLocaleString('tr-TR')} ₺</span></div>`).join('')}
@@ -3085,7 +4500,7 @@ function doPrint(){
   ${ebRows?`<h2>Kenar Bant</h2><table><thead><tr><th>Parça</th><th>Üst</th><th>Alt</th><th>Sol</th><th>Sağ</th><th>Toplam</th></tr></thead><tbody>${ebRows}</tbody><tfoot><tr><td colspan="5">Toplam</td><td>${eb.totalMeters.toFixed(2)} m</td></tr></tfoot></table>`:''}
   <h2>Maliyet</h2>
   <table><thead><tr><th>Kalem</th><th>Tutar</th></tr></thead><tbody>
-    <tr><td>Plaka (${boards.length} adet × ${boardPrice}₺)</td><td>${boardCost.toLocaleString('tr-TR')} ₺</td></tr>
+    ${cb.matBreakdown.map(m=>`<tr><td>${m.name} (${m.count} adet × ${m.unitPrice.toLocaleString('tr-TR')}₺)</td><td>${m.total.toLocaleString('tr-TR')} ₺</td></tr>`).join('')}
     <tr><td>İşçilik (${Math.round(s.cutMin)} dk)</td><td>${laborCost.toFixed(0)} ₺</td></tr>
     <tr><td>Kenar bant (${eb.totalMeters.toFixed(2)} m)</td><td>${ebCost.toFixed(0)} ₺</td></tr>
     ${extraCosts.map(c=>`<tr><td>${c.label}</td><td>${c.amount.toLocaleString('tr-TR')} ₺</td></tr>`).join('')}
@@ -3106,8 +4521,14 @@ function doPrint(){
 function clearAll(){
   if(!confirm('Tüm veriler silinecek. Emin misiniz?')) return;
   // reset state
+  materials=[{ id: 'mat_1', name: '18mm Beyaz MDF', w: 2800, h: 2100, thickness: 18, ebWidth: 22, price: 850, colorHex: '#2563EB' }];
+  activeMaterialId='mat_1';
+  pieceMatFilter='all';
+  visualMatFilter='all';
   pieces=[]; boards=[]; ebSettings={}; stock=[]; extraCosts=[]; selectedPieceId=null;
   grainDir='yatay';
+  syncPlakaInputsFromMaterial(materials[0]);
+  renderMaterialList();
   // reset inputs to defaults
   const setv=(id,v)=>{ const el=$(id); if(el) el.value=v; };
   setv('project-name','Yeni Proje');
@@ -3231,6 +4652,8 @@ function doSaveFile(){
     vatMode:sval('vat-mode','haric'),
     teklifNo:sval('teklif-no',''),
     grainDir:grainDir,
+    materials:materials,
+    activeMaterialId:activeMaterialId,
     pieces:pieces,
     ebSettings:ebSettings,
     stock:stock,
@@ -3388,7 +4811,23 @@ function applyProjectData(d){
   setv('discount-pct',d.discountPct||0); setv('margin-pct',d.marginPct||0);
   setv('vat-pct',d.vatPct!==undefined?d.vatPct:20); setv('vat-mode',d.vatMode||'haric');
   setv('teklif-no',d.teklifNo||'');
-  pieces=d.pieces||[];
+  if(Array.isArray(d.materials) && d.materials.length){
+    materials = d.materials;
+    activeMaterialId = d.activeMaterialId || materials[0].id;
+  } else {
+    materials = [{
+      id: 'mat_1',
+      name: `${d.thickness||18}mm Standart Plaka`,
+      w: d.boardW || 2800,
+      h: d.boardH || 2100,
+      thickness: d.thickness || 18,
+      ebWidth: d.ebWidth || 22,
+      price: d.boardPrice || 850,
+      colorHex: '#2563EB'
+    }];
+    activeMaterialId = 'mat_1';
+  }
+  pieces=(d.pieces||[]).map(p=>({...p, matId: p.matId || materials[0].id}));
   ebSettings=d.ebSettings||{};
   stock=d.stock||[];
   extraCosts=d.extraCosts||[];
@@ -4162,7 +5601,7 @@ function generateBrandedPDF(){
   <table><thead><tr><th>#</th><th>Parça</th><th>En</th><th>Boy</th><th>Plaka</th><th>X</th><th>Y</th></tr></thead><tbody>${cutRows}</tbody></table>
   <h2>Maliyet Özeti</h2>
   <table><thead><tr><th>Kalem</th><th>Miktar / Oran</th><th>Tutar</th></tr></thead><tbody>
-    <tr><td>Plaka</td><td>${boards.length} adet × ${boardPrice.toLocaleString('tr-TR')} ₺</td><td>${boardCost.toLocaleString('tr-TR')} ₺</td></tr>
+    ${cb.matBreakdown.map(m=>`<tr><td>${m.name}</td><td>${m.count} adet × ${m.unitPrice.toLocaleString('tr-TR')} ₺</td><td>${m.total.toLocaleString('tr-TR')} ₺</td></tr>`).join('')}
     <tr><td>İşçilik</td><td>${Math.round(s.cutMin)} dk</td><td>${laborCost.toFixed(0)} ₺</td></tr>
     <tr><td>Kenar Bant</td><td>${eb.totalMeters.toFixed(2)} m</td><td>${ebCost.toFixed(0)} ₺</td></tr>
     ${extraCosts.map(ec=>`<tr><td>${ec.label}</td><td>—</td><td>${ec.amount.toLocaleString('tr-TR')} ₺</td></tr>`).join('')}
@@ -4772,6 +6211,8 @@ function ldInit(){
 }
 // Start when DOM ready
 document.addEventListener('DOMContentLoaded',()=>{
+  renderMaterialList();
+  syncPlakaInputsFromMaterial(getActiveMaterial());
   setTimeout(ldInit, 300);
   // Wait a bit for Supabase to process OAuth callback URL before checking license
   setTimeout(()=>{ initLicense(); }, 300);
@@ -4951,19 +6392,22 @@ function hideUndoBar(){
 const _origAddPiece=addPiece;
 function addPiece(){
   snapshot('Parça eklendi');
-  // call original inline since addPiece is defined above
+  const matId = $('pmat')?.value || getActiveMaterial().id;
+  const mat = getMaterialById(matId);
   const name=sval('pname')||('Parça '+(pieces.length+1));
   const w=val('pw',0),h=val('ph',0),qty=Math.max(1,val('pqty',1));
-  const BW=val('bw',2800),BH=val('bh',2100);
+  const BW=mat.w||val('bw',2800), BH=mat.h||val('bh',2100);
   if(!w||!h){notify('Geçerli boyut girin','red');undoStack.pop();return;}
-  if(Math.min(w,h)>Math.max(BW,BH)){notify('Parça plakadan büyük','red');undoStack.pop();return;}
-  pieces.push({name,w,h,qty,id:Date.now(),ci:pieces.length%10});
+  if(Math.min(w,h)>Math.max(BW,BH)){notify(`Parça "${mat.name}" plakasından (${BW}×${BH}) büyük`,'red');undoStack.pop();return;}
+  pieces.push({name,w,h,qty,id:Date.now(),ci:pieces.length%10,matId:mat.id});
   const pn=$('pname'),pw=$('pw'),ph=$('ph'),pq=$('pqty');
   if(pn)pn.value='';if(pw)pw.value='';if(ph)ph.value='';if(pq)pq.value='1';
+  renderMaterialList();
   renderPieceList();
   const ob=$('opt-btn');if(ob)ob.disabled=false;
   const cb=$('clear-btn');if(cb)cb.style.display='';
-  notify('Parça eklendi');
+  if(boards.length) liveReoptimize();
+  notify('Parça eklendi → ' + mat.name);
 }
 
 // Patch removePiece to snapshot
@@ -4999,18 +6443,35 @@ const _origRenderPieceList=renderPieceList;
 window.renderPieceList=function(){
   const el=$('piece-list'); if(!el) return;
   const cnt=$('piece-count'); if(cnt) cnt.textContent=pieces.reduce((s,p)=>s+p.qty,0);
-  const filtered=pieceFilter ? pieces.filter(p=>p.name.toLowerCase().includes(pieceFilter)) : pieces;
+  renderMaterialList();
+  let filtered = pieces;
+  if(pieceMatFilter !== 'all'){
+    filtered = filtered.filter(p => (p.matId || materials[0].id) === pieceMatFilter);
+  }
+  if(pieceFilter){
+    filtered = filtered.filter(p => {
+      const m = getMaterialById(p.matId);
+      return p.name.toLowerCase().includes(pieceFilter) || m.name.toLowerCase().includes(pieceFilter);
+    });
+  }
   if(!pieces.length){el.innerHTML='<div class="empty">Henüz parça eklenmedi</div>';const ep=$('edit-panel');if(ep)ep.style.display='none';selectedPieceId=null;return;}
-  if(!filtered.length){el.innerHTML='<div class="empty">Arama sonucu yok</div>';return;}
+  if(!filtered.length){el.innerHTML='<div class="empty">Bu filtrede parça yok</div>';return;}
   el.innerHTML=filtered.map(p=>{
+    const m = getMaterialById(p.matId);
+    const shortMat = m.name.split('(')[0].trim();
     const rotTag=p.forceRot===1?'<span class="lock-tag">→X</span>':p.forceRot===2?'<span class="lock-tag">→Y</span>':'';
     const sel=p.id===selectedPieceId?' selected':'';
     return`<div class="piece-item${sel}" onclick="selectPiece(${p.id})" draggable="true"
       ondragstart="dragStart(event,${p.id})" ondragover="dragOver(event,${p.id})" ondrop="dragDrop(event,${p.id})" ondragleave="dragLeave(event)" ondragend="dragEnd(event)">
       <span class="drag-handle" title="Sürükle">⠿</span>
       <span class="dot" style="background:${COLORS[p.ci]}"></span>
-      <span style="flex:1;font-weight:600;font-size:11px">${p.name}${rotTag}</span>
-      <span style="color:var(--text3);font-size:10px;flex-shrink:0">${p.w}×${p.h}·${p.qty}</span>
+      <div style="flex:1;min-width:0">
+        <div style="font-weight:700;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.name}${rotTag}</div>
+        <div style="font-size:9px;font-weight:700;color:${m.colorHex};display:flex;align-items:center;gap:4px">
+          <span>● ${shortMat}</span>
+        </div>
+      </div>
+      <span style="color:var(--text3);font-size:10px;font-family:'JetBrains Mono',monospace;flex-shrink:0">${p.w}×${p.h}·${p.qty}</span>
       <button class="btn btn-red btn-sm" onclick="event.stopPropagation();window.removePiece(${p.id})" style="flex-shrink:0;padding:2px 6px;font-size:10px">✕</button>
     </div>`;
   }).join('');
@@ -5057,13 +6518,16 @@ let listSort={col:null,dir:1};
 
 const _origRenderList=renderList;
 window.renderList=function(){
-  // Collect rows
   let rows=[];
   let n=1;
   boards.forEach((b,bi)=>b.placed.forEach(p=>{
-    rows.push({n:n++,name:p.name,w:p.w,h:p.h,board:bi+1,x:p.x,y:p.y,rot:p.rot,ci:p.ci});
+    rows.push({
+      n:n++,
+      mat:b.matName||'Standart',
+      matColor:b.matColor||'#D97706',
+      name:p.name,w:p.w,h:p.h,board:bi+1,x:p.x,y:p.y,rot:p.rot,ci:p.ci
+    });
   }));
-  // Sort
   if(listSort.col){
     rows.sort((a,b)=>{
       const va=a[listSort.col], vb=b[listSort.col];
@@ -5076,10 +6540,11 @@ window.renderList=function(){
     return`<th class="${cls}" onclick="sortList('${col}')">${label}</th>`;
   }
   const html=`<div class="twrap"><table class="dt"><thead><tr>
-    ${th('n','#')}${th('name','Parça')}${th('w','En')}${th('h','Boy')}${th('board','Plaka')}${th('x','X')}${th('y','Y')}<th>↺</th>
+    ${th('n','#')}${th('mat','Malzeme / Renk')}${th('name','Parça')}${th('w','En')}${th('h','Boy')}${th('board','Plaka')}${th('x','X')}${th('y','Y')}<th>↺</th>
   </tr></thead><tbody>
   ${rows.map(r=>`<tr>
     <td>${r.n}</td>
+    <td><span style="display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:11px;color:${r.matColor}"><span style="width:8px;height:8px;border-radius:2px;background:${r.matColor};display:inline-block"></span>${r.mat}</span></td>
     <td><span class="dot" style="background:${COLORS[r.ci]};display:inline-block;vertical-align:middle;margin-right:5px;width:8px;height:8px;border-radius:2px"></span>${r.name}</td>
     <td>${r.w}</td><td>${r.h}</td><td>#${r.board}</td><td>${r.x}</td><td>${r.y}</td><td>${r.rot?'✓':''}</td>
   </tr>`).join('')}
